@@ -22,14 +22,12 @@ function Logo({ scrolled }: { scrolled: boolean }) {
           </span>
         </div>
       ) : (
-        <div className={`flex items-center justify-center rounded-lg px-2 py-1 transition-colors duration-300 ${scrolled ? '' : 'bg-white/90 shadow-md'}`}>
-          <img
-            src="/logo.png"
-            alt="GTF Logo"
-            className="h-9 w-auto object-contain"
-            onError={() => setImgFailed(true)}
-          />
-        </div>
+        <img
+          src="/logo.png"
+          alt="GTF Logo"
+          className={`h-11 w-auto object-contain transition-all duration-300 ${scrolled ? 'drop-shadow-none' : 'drop-shadow-[0_2px_8px_rgba(255,255,255,0.15)]'}`}
+          onError={() => setImgFailed(true)}
+        />
       )}
     </Link>
   );

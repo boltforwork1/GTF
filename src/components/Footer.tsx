@@ -11,8 +11,8 @@ export default function Footer() {
     <footer className="bg-charcoal-900 text-charcoal-100">
       <div className="container-gtf grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" className="inline-flex rounded-xl bg-white px-4 py-3 shadow-sm">
-            <img src="/logo.png" alt="GTF Geotech Testing" className="h-12 w-auto object-contain" />
+          <Link to="/">
+            <img src="/logo.png" alt="GTF Geotech Testing" className="h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(255,255,255,0.15)]" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-charcoal-300">
             {t(tr.footer.about, language)}

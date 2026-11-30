@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, FlaskConical, MoveRight, Phone, ScanLine, ShieldCheck, Truck, Drill } from 'lucide-react';
 import HeroSlider from '@/components/HeroSlider';
 import FaqAccordion from '@/components/FaqAccordion';
-import { AnimatedCounter, BlurReveal, Reveal, Stagger, StaggerItem } from '@/components/Motion';
+import { AnimatedCounter, BlurReveal, Stagger, StaggerItem } from '@/components/Motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { services, t, translations } from '@/i18n/translations';
 
@@ -24,21 +24,6 @@ export default function Home() {
   return (
     <>
       <HeroSlider />
-
-      <section className="marquee-shell border-b border-charcoal-100 bg-white py-9">
-        <Reveal className="container-gtf">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-charcoal-400">
-            {t(tr.hero.standardsTitle, language)}
-          </p>
-          <div className="marquee-track mt-6 gap-4" aria-label={t(tr.hero.standardsTitle, language)}>
-            {[...tr.standards, ...tr.standards].map((standard, index) => (
-              <span key={`${standard}-${index}`} className="flex min-w-[106px] items-center justify-center rounded-lg border border-charcoal-200 bg-gradient-to-b from-white to-charcoal-50 px-5 py-3 text-sm font-extrabold tracking-[0.16em] text-charcoal-600 shadow-sm transition-colors hover:border-brand-400 hover:text-brand-600">
-                {standard}
-              </span>
-            ))}
-          </div>
-        </Reveal>
-      </section>
 
       <section className="engineering-grid bg-surface">
         <div className="container-gtf grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">

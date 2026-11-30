@@ -24,6 +24,11 @@ export interface IconItem {
   icon: LucideIcon;
 }
 
+export interface MethodologyStep {
+  title: Bilingual;
+  body: Bilingual;
+}
+
 export interface ServiceContent {
   heroImage: string;
   overview: Bilingual;
@@ -34,6 +39,10 @@ export interface ServiceContent {
   bathymetricSurvey?: Bilingual[];
   expertise?: IconItem[];
   inspections?: IconItem[];
+  inPageImages?: string[];
+  methodology?: MethodologyStep[];
+  deliverablesTitle?: Bilingual;
+  deliverables?: Bilingual[];
 }
 
 export const serviceContent: Record<string, ServiceContent> = {
@@ -52,6 +61,23 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: { en: 'Steel', ar: 'الحديد' }, body: { en: 'Mechanical properties, tensile performance, bending, and compliance checks.', ar: 'الخواص الميكانيكية وأداء الشد والثني والتحقق من المطابقة.' }, icon: Wrench },
       { title: { en: 'Asphalt', ar: 'الإسفلت' }, body: { en: 'Binder, mix design, density, temperature, and pavement performance controls.', ar: 'اختبارات الرابط وتصميم الخلطات والكثافة ودرجة الحرارة وأداء الرصف.' }, icon: Ruler },
       { title: { en: 'Cement', ar: 'الأسمنت' }, body: { en: 'Setting time, fineness, soundness, strength, and chemical compliance testing.', ar: 'زمن الشك والنعومة والثبات والمقاومة واختبارات المطابقة الكيميائية.' }, icon: FlaskConical },
+    ],
+    inPageImages: [
+      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1572043783634-4e6f0967400f?auto=format&fit=crop&w=1600&q=85',
+    ],
+    methodology: [
+      { title: { en: 'Sample Reception & Registration', ar: 'استقبال وتسجيل العينات' }, body: { en: 'Samples arrive with chain-of-custody tracking and are logged into the LIMS for full traceability.', ar: 'تصل العينات مع تتبع سلسلة الحيازة وتُسجل في نظام إدارة المعمل لقابلية تتبع كاملة.' } },
+      { title: { en: 'Controlled Laboratory Testing', ar: 'الاختبارات المعملية المضبوطة' }, body: { en: 'Certified technicians perform tests per ASTM, BS, AASHTO, or client-specified methods on calibrated equipment.', ar: 'يقوم فنيون معتمدون بإجراء الاختبارات وفقاً لطرق ASTM وBS وAASHTO أو المحددة من العميل على معدات معايرة.' } },
+      { title: { en: 'Quality Review & Validation', ar: 'مراجعة الجودة والتحقق' }, body: { en: 'Results are checked against acceptance criteria, reviewed by senior engineers, and validated for accuracy.', ar: 'تُراجع النتائج مقابل معايير القبول ويراجعها مهندسون كبار وتُتحقق من دقتها.' } },
+      { title: { en: 'Certified Report Issuance', ar: 'إصدار التقرير المعتمد' }, body: { en: 'Signed, stamped test reports are issued with full test data, methodology references, and compliance statements.', ar: 'تُصدر تقارير اختبار موقعة ومختومة ببيانات الاختبار الكاملة ومراجع المنهجية وبيانات المطابقة.' } },
+    ],
+    deliverablesTitle: { en: 'Key Deliverables', ar: 'المخرجات الرئيسية' },
+    deliverables: [
+      { en: 'Certified Laboratory Test Reports', ar: 'تقارير الاختبارات المعملية المعتمدة' },
+      { en: 'Material Compliance Certificates', ar: 'شهادات مطابقة المواد' },
+      { en: 'Quality Control Data Summaries', ar: 'ملخصات بيانات ضبط الجودة' },
+      { en: 'On-Site Test Result Records', ar: 'سجلات نتائج الاختبارات الميدانية' },
     ],
   },
   'geotechnical-investigation': {
@@ -72,6 +98,23 @@ export const serviceContent: Record<string, ServiceContent> = {
       { en: 'Downhole Pressure Meter Test', ar: 'اختبار مقياس الضغط داخل البئر' },
       { en: 'Instrumentation and Settlement Monitoring', ar: 'أجهزة القياس ومراقبة الهبوط' },
       { en: 'Geotechnical Interpretive Reports', ar: 'التقارير التفسيرية الجيوتقنية' },
+    ],
+    inPageImages: [
+      'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=85',
+    ],
+    methodology: [
+      { title: { en: 'Site Mobilization', ar: 'تعبئة الموقع' }, body: { en: 'Drilling rigs, field crews, and support equipment are mobilized to site with full HSE protocols.', ar: 'تُعبأ حفر الآبار وفرق الموقع ومعدات الدعم إلى الموقع مع بروتوكولات السلامة الكاملة.' } },
+      { title: { en: 'Field Drilling & Sampling', ar: 'الحفر وأخذ العينات الميداني' }, body: { en: 'Boreholes are drilled to design depths with SPT/CPT testing and undisturbed sample collection.', ar: 'تُحفر الآبار إلى أعماق التصميم مع اختبارات SPT/CPT وجمع العينات غير المضطربة.' } },
+      { title: { en: 'Laboratory Testing', ar: 'الاختبارات المعملية' }, body: { en: 'Recovered samples undergo classification, strength, and consolidation testing in accredited labs.', ar: 'تخضع العينات المسترجعة لاختبارات التصنيف والمقاومة والانضغاط في معامل معتمدة.' } },
+      { title: { en: 'Interpretive Engineering Report', ar: 'التقرير الهندسي التفسيري' }, body: { en: 'Geotechnical engineers synthesize all data into foundation recommendations and risk assessments.', ar: 'يُجمع مهندسو الجيوتقني جميع البيانات في توصيات الأساسات وتقييمات المخاطر.' } },
+    ],
+    deliverablesTitle: { en: 'Key Deliverables', ar: 'المخرجات الرئيسية' },
+    deliverables: [
+      { en: 'Borehole Logs & Field Records', ar: 'سجلات الآبار والبيانات الميدانية' },
+      { en: 'Certified Laboratory Test Reports', ar: 'تقارير الاختبارات المعملية المعتمدة' },
+      { en: 'Groundwater Monitoring Data', ar: 'بيانات مراقبة المياه الجوفية' },
+      { en: 'Interpretive Foundation Recommendations', ar: 'توصيات الأساسات التفسيرية' },
     ],
   },
   'topographical-survey': {
@@ -102,6 +145,23 @@ export const serviceContent: Record<string, ServiceContent> = {
       { en: 'Near Shore Tidal Zone Survey', ar: 'مسح منطقة المد والجزر الساحلية' },
       { en: 'Seabed Sediment Sampling & Testing', ar: 'أخذ واختبار عينات رواسب قاع البحر' },
     ],
+    inPageImages: [
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=85',
+    ],
+    methodology: [
+      { title: { en: 'Control Network Establishment', ar: 'إنشاء شبكة التحكم' }, body: { en: 'Control points and benchmarks are established and verified across the project area.', ar: 'تُنشأ نقاط التحكم والنقاط المرجعية وتُتحقق في جميع أنحاء منطقة المشروع.' } },
+      { title: { en: 'Field Data Capture', ar: 'جمع البيانات الميدانية' }, body: { en: 'Total stations, GPS/GNSS, laser scanners, or multi-beam sonar capture precise spatial data.', ar: 'تجمع أجهزة المحطة الكاملة وGPS/GNSS والماسحات الليزرية أو السونار متعدد الأشعة بيانات مكانية دقيقة.' } },
+      { title: { en: 'Data Processing & Modeling', ar: 'معالجة البيانات والنمذجة' }, body: { en: 'Raw data is processed into coordinate models, surfaces, cross-sections, and volumetric calculations.', ar: 'تُعالج البيانات الخام إلى نماذج إحداثية وأسطح ومقاطع عرضية وحسابات حجمية.' } },
+      { title: { en: 'CAD Deliverable Production', ar: 'إنتاج المخرجات بـ CAD' }, body: { en: 'Final topographic maps, as-built drawings, and 3D models are produced to client specifications.', ar: 'تُنتج الخرائط الطبوغرافية النهائية ورسومات الأعمال المنفذة والنماذج ثلاثية الأبعاد وفقاً لمواصفات العميل.' } },
+    ],
+    deliverablesTitle: { en: 'Key Deliverables', ar: 'المخرجات الرئيسية' },
+    deliverables: [
+      { en: 'Topographic Survey Maps', ar: 'خرائط المسح الطبوغرافي' },
+      { en: 'CAD As-Built Drawings', ar: 'رسومات CAD للأعمال المنفذة' },
+      { en: '3D Point Cloud & Surface Models', ar: 'نماذج النقاط والأسطح ثلاثية الأبعاد' },
+      { en: 'Volumetric Cut & Fill Reports', ar: 'تقارير الحجوم للقطع والردم' },
+    ],
   },
   'geological-studies': {
     heroImage: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=2400&q=85',
@@ -117,6 +177,23 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: { en: 'Economic Mineral Resource Exploration', ar: 'استكشاف الموارد المعدنية الاقتصادية' }, body: { en: 'Structured exploration programs that help evaluate mineral potential and accessibility.', ar: 'برامج استكشاف منظمة تساعد على تقييم الإمكانات المعدنية وإمكانية الوصول إليها.' }, icon: Compass },
       { title: { en: 'Rock Rippability Studies', ar: 'دراسات قابلية تفتيت الصخور' }, body: { en: 'Characterizing rock mass behavior to inform excavation plant, productivity, and cost.', ar: 'تحديد سلوك الكتلة الصخرية لتوجيه معدات الحفر والإنتاجية والتكلفة.' }, icon: Wrench },
     ],
+    inPageImages: [
+      'https://images.unsplash.com/photo-1583674581788-cb2a9c3e1d92?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=85',
+    ],
+    methodology: [
+      { title: { en: 'Desk Study & Reconnaissance', ar: 'دراسة المكتب والاستطلاع' }, body: { en: 'Published maps, aerial photography, and site walks build the initial geological model.', ar: 'تبني الخرائط المنشورة والتصوير الجوي والاستطلاع الميداني النموذج الجيولوجي الأولي.' } },
+      { title: { en: 'Field Mapping & Drilling Supervision', ar: 'رسم الخرائط الميدانية والإشراف على الحفر' }, body: { en: 'Geologists map outcrops, log trenches, and supervise drilling to verify subsurface conditions.', ar: 'يقوم الجيولوجيون برسم المكاشف وتسجيل الخنادق والإشراف على الحفر للتحقق من الظروف الباطنية.' } },
+      { title: { en: 'Laboratory & Geophysical Analysis', ar: 'التحليل المعملي والجيوفيزيائي' }, body: { en: 'Rock strength testing and geophysical surveys refine the geological and geotechnical model.', ar: 'تختبر مقاومة الصخور والمسوحات الجيوفيزيائية لتدقيق النموذج الجيولوجي والجيوتقني.' } },
+      { title: { en: 'Geological Report & Risk Assessment', ar: 'التقرير الجيولوجي وتقييم المخاطر' }, body: { en: 'Findings are compiled into actionable geological reports with design and construction recommendations.', ar: 'تُجمع النتائج في تقارير جيولوجية قابلة للتنفيذ مع توصيات التصميم والتنفيذ.' } },
+    ],
+    deliverablesTitle: { en: 'Key Deliverables', ar: 'المخرجات الرئيسية' },
+    deliverables: [
+      { en: 'Geological Maps & Cross-Sections', ar: 'الخرائط الجيولوجية والمقاطع العرضية' },
+      { en: 'Rock Mass Characterization Reports', ar: 'تقارير وصف الكتلة الصخرية' },
+      { en: 'Seismic & Fault Assessment Reports', ar: 'تقارير تقييم النشاط الزلزالي والصدوع' },
+      { en: 'Excavation & Rippability Recommendations', ar: 'توصيات الحفر وقابلية التفتيت' },
+    ],
   },
   'building-inspection': {
     heroImage: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=2400&q=85',
@@ -131,6 +208,23 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: { en: 'Concrete Rebar Locating', ar: 'تحديد حديد التسليح في الخرسانة' }, body: { en: 'Locate reinforcement and cover before drilling, cutting, or strengthening work.', ar: 'تحديد حديد التسليح وغطائه قبل الحفر أو القطع أو أعمال التقوية.' }, icon: ScanLine },
       { title: { en: 'Concrete Quality, Cracks, and Void Detection', ar: 'كشف جودة الخرسانة والتشققات والفراغات' }, body: { en: 'Non-destructive investigation of defects, discontinuities, and hidden voids.', ar: 'فحص غير متلف للعيوب والانقطاعات والفراغات الخفية.' }, icon: ShieldCheck },
       { title: { en: 'Crack Monitoring and Investigation', ar: 'مراقبة ودراسة التشققات' }, body: { en: 'Documenting crack behavior over time to support repair and risk decisions.', ar: 'توثيق سلوك التشققات مع الوقت لدعم قرارات الإصلاح والمخاطر.' }, icon: CircleDot },
+    ],
+    inPageImages: [
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1600&q=85',
+    ],
+    methodology: [
+      { title: { en: 'Visual Inspection & Survey', ar: 'الفحص البصري والمسح' }, body: { en: 'Engineers conduct a thorough visual survey documenting visible defects, cracks, and distress patterns.', ar: 'يجري المهندسون مسحاً بصرياً شاملاً يوثق العيوب المرئية والتشققات وأنماط التشوه.' } },
+      { title: { en: 'Non-Destructive & Core Testing', ar: 'الاختبارات غير المتلفة والنواة' }, body: { en: 'Rebound hammer, ultrasonic, and core extraction provide direct evidence of structural condition.', ar: 'توفر مطرقة الارتداد والموجات فوق الصوتية واستخراج النواة أدلة مباشرة على الحالة الإنشائية.' } },
+      { title: { en: 'Data Analysis & Interpretation', ar: 'تحليل البيانات والتفسير' }, body: { en: 'Test results are analyzed against design criteria to assess structural adequacy and identify risks.', ar: 'تُحلل نتائج الاختبار مقابل معايير التصميم لتقييم الكفاءة الإنشائية وتحديد المخاطر.' } },
+      { title: { en: 'Inspection Report & Recommendations', ar: 'تقرير الفحص والتوصيات' }, body: { en: 'A comprehensive report details findings, condition ratings, and recommended remedial actions.', ar: 'يوضح تقرير شامل النتائج وتقييمات الحالة والإجراءات العلاجية الموصى بها.' } },
+    ],
+    deliverablesTitle: { en: 'Key Deliverables', ar: 'المخرجات الرئيسية' },
+    deliverables: [
+      { en: 'Structural Inspection Reports', ar: 'تقارير الفحص الإنشائي' },
+      { en: 'Core Test & NDT Result Records', ar: 'سجلات نتائج اختبار النواة والاختبارات غير المتلفة' },
+      { en: 'Crack Monitoring Documentation', ar: 'توثيق مراقبة التشققات' },
+      { en: 'Remedial Action Recommendations', ar: 'توصيات الإجراءات العلاجية' },
     ],
   },
 };

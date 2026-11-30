@@ -25,7 +25,7 @@ const slides: Slide[] = [
       ar: 'استكشافات سطحية وباطنية، وحفر الآبار، وتقارير تصميم الأساسات في جميع أنحاء المملكة العربية السعودية.',
     },
     image:
-      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=2400&q=85',
   },
   {
     path: '/services/material-testing',
@@ -36,7 +36,7 @@ const slides: Slide[] = [
       ar: 'اختبارات معتمدة في المعمل وفي الموقع للخرسانة والتربة والإسفلت والحديد والركام والمياه.',
     },
     image:
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1554301187?auto=format&fit=crop&w=2400&q=85',
   },
   {
     path: '/services/topographical-survey',
@@ -50,7 +50,7 @@ const slides: Slide[] = [
       ar: 'رف مساحي دقيق، ومسح بالليزر ثلاثي الأبعاد، ورسم خرائط قاع البحر بحزمة متعددة الأشعة.',
     },
     image:
-      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=85',
   },
   {
     path: '/services/geological-studies',
@@ -61,7 +61,7 @@ const slides: Slide[] = [
       ar: 'النشاط الزلزالي، ودراسات الصدوع، وقابلية تقطيع الصخور، واستكشاف الثروات المعدنية.',
     },
     image:
-      'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1583674581788-cb2a9c3e1d92?auto=format&fit=crop&w=2400&q=85',
   },
   {
     path: '/services/building-inspection',
@@ -72,7 +72,7 @@ const slides: Slide[] = [
       ar: 'اختبار نوات الخرسانة، وتحديد مواقع حديد التسليح، ومراقبة التشققات الخرسانية.',
     },
     image:
-      'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=85',
   },
 ];
 
@@ -93,26 +93,23 @@ const itemVariants = {
 export default function HeroSlider() {
   const { language, dir } = useLanguage();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [progress, setProgress] = useState(0);
-  const timerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
+  const activeRef = useRef(0);
 
   const goTo = useCallback((index: number) => {
-    setActive((index + slides.length) % slides.length);
+    const next = (index + slides.length) % slides.length;
+    setActive(next);
+    activeRef.current = next;
+    startTimeRef.current = Date.now();
+    setProgress(0);
   }, []);
 
-  const next = useCallback(() => {
-    setActive((prev) => (prev + 1) % slides.length);
-  }, []);
-
-  const prev = useCallback(() => {
-    setActive((prev) => (prev - 1 + slides.length) % slides.length);
-  }, []);
+  const next = useCallback(() => goTo(activeRef.current + 1), [goTo]);
+  const prev = useCallback(() => goTo(activeRef.current - 1), [goTo]);
 
   useEffect(() => {
-    if (paused) return;
     startTimeRef.current = Date.now();
     setProgress(0);
 
@@ -121,21 +118,17 @@ export default function HeroSlider() {
       const pct = Math.min(elapsed / AUTOPLAY_MS, 1);
       setProgress(pct);
       if (pct >= 1) {
-        setActive((p) => (p + 1) % slides.length);
-        return;
+        const nextIdx = (activeRef.current + 1) % slides.length;
+        setActive(nextIdx);
+        activeRef.current = nextIdx;
+        startTimeRef.current = Date.now();
+        setProgress(0);
       }
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [paused, active]);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, []);
@@ -147,8 +140,6 @@ export default function HeroSlider() {
   return (
     <section
       className="relative h-screen min-h-[700px] w-full overflow-hidden bg-charcoal-900"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
     >
       {slides.map((slide, i) => (
@@ -160,7 +151,7 @@ export default function HeroSlider() {
           <img
             src={slide.image}
             alt={t(slide.title, language)}
-            className={`h-full w-full object-cover ${i === active && !paused ? 'hero-ken-burns' : ''} ${i === active && paused ? 'hero-ken-burns hero-ken-burns-paused' : ''}`}
+            className={`h-full w-full object-cover ${i === active ? 'hero-ken-burns' : ''}`}
             loading={i === 0 ? 'eager' : 'lazy'}
           />
           {dir === 'rtl' ? (
@@ -233,7 +224,7 @@ export default function HeroSlider() {
       <div className="absolute bottom-0 z-30 w-full">
         <div className="h-1 w-full bg-white/20">
           <div
-            className="h-full bg-[#5CA941] transition-none"
+            className="h-full bg-[#5CA941]"
             style={{ width: `${progress * 100}%` }}
           />
         </div>

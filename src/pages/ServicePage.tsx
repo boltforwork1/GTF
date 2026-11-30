@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { MessageCircle, MoveRight, Phone } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import ServiceDetails from '@/components/ServiceDetails';
-import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
+import { BlurReveal, Stagger, StaggerItem } from '@/components/Motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { services, t, type Service } from '@/i18n/translations';
 import { serviceContent } from '@/i18n/serviceContent';
@@ -34,9 +34,9 @@ export default function ServicePage({ service }: { service: Service }) {
 
       <section className="engineering-grid bg-surface">
         <div className="container-gtf grid gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
-          <Reveal direction="right" className="min-w-0 rounded-2xl border border-charcoal-100 bg-white p-6 shadow-sm sm:p-10">
+          <BlurReveal direction="right" className="min-w-0 rounded-2xl border border-charcoal-100 bg-white p-6 shadow-sm sm:p-10">
             <ServiceDetails service={service} />
-          </Reveal>
+          </BlurReveal>
 
           <Stagger className="space-y-6 lg:sticky lg:top-28">
             <StaggerItem className="rounded-2xl border border-charcoal-100 bg-white p-5 shadow-sm">
