@@ -37,6 +37,7 @@ export default function Navbar() {
   const { language, toggleLanguage } = useLanguage();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
@@ -48,6 +49,7 @@ export default function Navbar() {
   useEffect(() => {
     setServicesOpen(false);
     setMobileOpen(false);
+    setMobileServicesOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -196,71 +198,103 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div
-        className={`fixed inset-0 z-50 lg:hidden ${mobileOpen ? '' : 'pointer-events-none'}`}
-      >
-        <div
-          className={`absolute inset-0 bg-charcoal-900/50 transition-opacity duration-300 ${mobileOpen ? 'opacity-100' : 'opacity-0'}`}
-          onClick={() => setMobileOpen(false)}
-        />
-        <div
-          className={`absolute inset-y-0 w-80 max-w-[85%] bg-white shadow-2xl transition-transform duration-300 ltr:left-0 rtl:right-0 ${mobileOpen ? 'translate-x-0' : 'ltr:-translate-x-full rtl:translate-x-full'}`}
-        >
-          <div className="flex h-20 items-center justify-between border-b border-charcoal-100 px-5">
-            <Logo scrolled={true} />
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-lg p-2 text-charcoal-700 hover:bg-charcoal-50"
-              aria-label="Close menu"
-            >
-              <X className="h-6 w-6" />
-            </button>
-          </div>
-          <nav className="flex flex-col gap-1 p-4">
-            <NavLink to="/" end className={navLinkClass}>
-              <span className="block rounded-lg px-4 py-3 hover:bg-brand-50">
-                {t(tr.home, language)}
-              </span>
-            </NavLink>
-            <NavLink to="/about" className={navLinkClass}>
-              <span className="block rounded-lg px-4 py-3 hover:bg-brand-50">
-                {t(tr.about, language)}
-              </span>
-            </NavLink>
-            <NavLink to="/services" className={navLinkClass}>
-              <span className="block rounded-lg px-4 py-3 hover:bg-brand-50">
-                {language === 'ar' ? 'جميع الخدمات' : 'All Services'}
-              </span>
-            </NavLink>
-            <div className="rounded-lg px-4 py-3 text-xs font-bold uppercase tracking-widest text-charcoal-400">
-              {t(tr.services, language)}
-            </div>
-            {services.map((s) => (
-              <Link
-                key={s.id}
-                to={s.path}
-                className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-charcoal-700 hover:bg-brand-50 hover:text-brand-600"
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[60] flex h-full w-full flex-col bg-white lg:hidden">
+          <div className="flex h-20 items-center justify-between border-b border-slate-100 bg-white px-6">
+            <Link to="/" className="shrink-0" onClick={() => setMobileOpen(false)}>
+              <img src="/logo.png" alt="GTF Logo" className="h-10 w-auto object-contain" />
+            </Link>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                className="flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-500 hover:text-brand-600"
+                aria-label="Switch language"
               >
-                <s.icon className="h-5 w-5 text-brand-500" />
-                {t(s.title, language)}
-              </Link>
-            ))}
-            <NavLink to="/contact" className={navLinkClass}>
-              <span className="block rounded-lg px-4 py-3 hover:bg-brand-50">
-                {t(tr.contact, language)}
-              </span>
+                <Globe className="h-4 w-4" />
+                {language === 'en' ? 'العربية' : 'EN'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-full p-2 text-slate-800 transition-colors hover:bg-slate-100"
+                aria-label="Close menu"
+              >
+                <X className="h-6 w-6" />
+              </button>
+            </div>
+          </div>
+
+          <nav className="flex-1 space-y-6 overflow-y-auto px-6 py-8">
+            <NavLink
+              to="/"
+              end
+              onClick={() => setMobileOpen(false)}
+              className="block border-b border-slate-50 pb-3 text-xl font-bold text-[#232323] transition-colors hover:text-[#5CA941]"
+            >
+              {t(tr.home, language)}
             </NavLink>
+            <NavLink
+              to="/about"
+              onClick={() => setMobileOpen(false)}
+              className="block border-b border-slate-50 pb-3 text-xl font-bold text-[#232323] transition-colors hover:text-[#5CA941]"
+            >
+              {t(tr.about, language)}
+            </NavLink>
+            <NavLink
+              to="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="block border-b border-slate-50 pb-3 text-xl font-bold text-[#232323] transition-colors hover:text-[#5CA941]"
+            >
+              {t(tr.contact, language)}
+            </NavLink>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((v) => !v)}
+                className="flex w-full items-center justify-between border-b border-slate-50 pb-3 text-xl font-bold text-[#232323] transition-colors hover:text-[#5CA941]"
+                aria-expanded={mobileServicesOpen}
+              >
+                <span>{t(tr.services, language)}</span>
+                <ChevronDown
+                  className={`h-5 w-5 text-slate-400 transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {mobileServicesOpen && (
+                <div className="mt-3 space-y-1 ltr:pl-4 rtl:pr-4">
+                  <Link
+                    to="/services"
+                    onClick={() => setMobileOpen(false)}
+                    className="block rounded-lg px-3 py-2.5 text-base font-bold text-[#5CA941] transition-colors hover:bg-[#5CA941]/5"
+                  >
+                    {language === 'ar' ? 'جميع الخدمات' : 'All Services'}
+                  </Link>
+                  {services.map((s) => (
+                    <Link
+                      key={s.id}
+                      to={s.path}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-semibold text-[#232323] transition-colors hover:bg-[#5CA941]/5 hover:text-[#5CA941]"
+                    >
+                      <s.icon className="h-5 w-5 shrink-0 text-[#5CA941]" />
+                      {t(s.title, language)}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <a
               href={translations.contact.phoneHref}
-              className="btn-primary mt-4 w-full"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#5CA941] py-4 text-center text-base font-bold text-white shadow-lg shadow-[#5CA941]/30 transition-colors hover:bg-[#4A8C33]"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-5 w-5" />
               <span dir="ltr">{translations.contact.phone}</span>
             </a>
           </nav>
         </div>
-      </div>
+      )}
     </header>
   );
 }

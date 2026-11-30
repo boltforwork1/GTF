@@ -180,7 +180,7 @@ export default function HeroSlider() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="max-w-2xl pt-20"
+            className="max-w-2xl px-4 pt-20 sm:px-0"
           >
             <motion.p
               variants={itemVariants}
@@ -190,7 +190,7 @@ export default function HeroSlider() {
             </motion.p>
             <motion.h1
               variants={itemVariants}
-              className="mt-5 text-5xl font-extrabold leading-[1.1] tracking-tight text-white md:text-7xl"
+              className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:mt-5 sm:text-3xl md:text-5xl lg:text-7xl"
             >
               {t(activeSlide.title, language)}
             </motion.h1>
@@ -217,7 +217,7 @@ export default function HeroSlider() {
         type="button"
         onClick={prev}
         aria-label="Previous slide"
-        className="absolute top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/25 ltr:left-4 rtl:right-4 sm:ltr:left-8 sm:rtl:right-8"
+        className="absolute top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/25 md:flex ltr:left-4 rtl:right-4 sm:ltr:left-8 sm:rtl:right-8"
       >
         <PrevIcon className="h-5 w-5" />
       </button>
@@ -225,7 +225,7 @@ export default function HeroSlider() {
         type="button"
         onClick={next}
         aria-label="Next slide"
-        className="absolute top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/25 ltr:right-4 rtl:left-4 sm:ltr:right-8 sm:rtl:left-8"
+        className="absolute top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/25 md:flex ltr:right-4 rtl:left-4 sm:ltr:right-8 sm:rtl:left-8"
       >
         <NextIcon className="h-5 w-5" />
       </button>
