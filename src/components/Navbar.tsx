@@ -25,7 +25,7 @@ function Logo() {
         <img
           src="/logo.png"
           alt="GTF Logo"
-          className="h-10 w-auto"
+          className="h-10 w-auto object-contain"
           onError={() => setImgFailed(true)}
         />
       )}
@@ -37,17 +37,9 @@ export default function Navbar() {
   const { language, toggleLanguage } = useLanguage();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const tr = translations.nav;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setServicesOpen(false);
@@ -78,13 +70,11 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass shadow-sm' : 'bg-transparent'
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md"
     >
       <div className="container-gtf flex h-20 items-center justify-between gap-4">
         {/* When at top over the hero, force readable logo/links */}
-        <div className={scrolled ? '' : 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]'}>
+        <div>
           <Logo />
         </div>
 
@@ -104,7 +94,7 @@ export default function Navbar() {
                 location.pathname.startsWith('/services')
                   ? 'text-brand-600'
                   : 'text-charcoal-700 hover:text-brand-600'
-              } ${scrolled ? '' : 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]'}`}
+              }`}
             >
               {t(tr.services, language)}
               <ChevronDown
@@ -144,9 +134,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className={`flex items-center gap-1.5 rounded-lg border border-charcoal-200 px-3 py-2 text-sm font-semibold text-charcoal-800 transition-colors hover:border-brand-500 hover:text-brand-600 ${
-              scrolled ? 'bg-white/70' : 'bg-white/20 backdrop-blur-sm'
-            }`}
+            className="flex items-center gap-1.5 rounded-lg border border-charcoal-200 bg-white/80 px-3 py-2 text-sm font-semibold text-charcoal-800 transition-colors hover:border-brand-500 hover:text-brand-600"
             aria-label="Switch language"
           >
             <Globe className="h-4 w-4" />
@@ -164,9 +152,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`rounded-lg p-2 text-charcoal-900 transition-colors hover:bg-charcoal-50 lg:hidden ${
-              scrolled ? '' : 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]'
-            }`}
+            className="rounded-lg p-2 text-charcoal-900 transition-colors hover:bg-charcoal-50 lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="h-6 w-6" />

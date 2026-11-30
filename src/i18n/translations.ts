@@ -112,6 +112,75 @@ export const translations = {
       ar: 'ملتزمون بالمعايير العالمية',
     },
   },
+  home: {
+    servicesEyebrow: { en: 'What We Do', ar: 'ماذا نقدم' },
+    servicesTitle: { en: 'Technical expertise for every stage of your project', ar: 'خبرة فنية لكل مرحلة من مراحل مشروعك' },
+    servicesBody: {
+      en: 'From the first soil sample to the final inspection, our specialists provide dependable engineering data for confident decisions.',
+      ar: 'من أول عينة تربة إلى الفحص النهائي، يقدم متخصصونا بيانات هندسية موثوقة لاتخاذ قرارات واثقة.',
+    },
+    viewDetails: { en: 'View Details', ar: 'عرض التفاصيل' },
+    serviceCards: [
+      {
+        id: 'material-testing',
+        summary: { en: 'Certified testing for the materials that build tomorrow.', ar: 'اختبارات معتمدة للمواد التي تبني الغد.' },
+        tags: ['Soil', 'Concrete', 'Asphalt', 'Steel'],
+        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'geotechnical-investigation',
+        summary: { en: 'Understand the ground. Design stronger foundations.', ar: 'افهم الأرض وصمم أساسات أقوى.' },
+        tags: ['Boreholes', 'SPT', 'CPT', 'Reports'],
+        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        id: 'topographical-survey',
+        summary: { en: 'Precise mapping for smarter planning and execution.', ar: 'خرائط دقيقة لتخطيط وتنفيذ أكثر ذكاءً.' },
+        tags: ['Land Survey', '3D Scan', 'Bathymetry'],
+        image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        id: 'geological-studies',
+        summary: { en: 'Read the landscape and manage geological risk.', ar: 'اقرأ التضاريس وأدر المخاطر الجيولوجية.' },
+        tags: ['Seismicity', 'Faults', 'Rippability'],
+        image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        id: 'building-inspection',
+        summary: { en: 'Evidence-based insight into existing structures.', ar: 'رؤية مبنية على الأدلة للمنشآت القائمة.' },
+        tags: ['Core Testing', 'Rebar', 'Cracks'],
+        image: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1200&q=80',
+      },
+    ],
+    advantagesEyebrow: { en: 'Why GTF', ar: 'لماذا GTF' },
+    advantagesTitle: { en: 'Built for the realities of Saudi projects', ar: 'مصمم لواقع المشاريع السعودية' },
+    advantagesBody: {
+      en: 'Our team combines field experience, laboratory discipline, and local reach to keep projects moving with clarity and confidence.',
+      ar: 'يجمع فريقنا بين الخبرة الميدانية وانضباط المعامل والانتشار المحلي للحفاظ على تقدم المشاريع بوضوح وثقة.',
+    },
+    advantages: [
+      {
+        title: { en: 'Dedicated On-Site Laboratories', ar: 'معامل ميدانية مخصصة' },
+        body: { en: 'Fully fledged, project-specific testing labs give clients and consultants direct access to results where the work is happening.', ar: 'معامل اختبار متكاملة ومخصصة للمشروع تمنح العملاء والاستشاريين وصولاً مباشراً إلى النتائج في موقع العمل.' },
+      },
+      {
+        title: { en: 'Kingdom-Wide Coverage', ar: 'تغطية على مستوى المملكة' },
+        body: { en: 'Our Eastern Province base supports government and private projects across all of Saudi Arabia.', ar: 'يدعم مقرنا في المنطقة الشرقية المشاريع الحكومية والخاصة في جميع أنحاء المملكة العربية السعودية.' },
+      },
+      {
+        title: { en: 'Timely & Cost-Effective Solutions', ar: 'حلول سريعة وفعالة من حيث التكلفة' },
+        body: { en: 'Safe, accurate engineering data delivered on schedule so decisions never wait on testing.', ar: 'بيانات هندسية آمنة ودقيقة يتم تسليمها في موعدها حتى لا تتأخر القرارات بسبب الاختبارات.' },
+      },
+      {
+        title: { en: 'International Compliance', ar: 'الالتزام بالمعايير العالمية' },
+        body: { en: 'Strict adherence to ASTM, BS, BS EN, AASHTO, CIRIA, DIN, and ISO standards.', ar: 'التزام صارم بمعايير ASTM وBS وBS EN وAASHTO وCIRIA وDIN وISO.' },
+      },
+    ],
+    ctaTitle: { en: 'Ready to start your project with certified geotechnical precision?', ar: 'هل أنت مستعد لبدء مشروعك بدقة هندسية معتمدة؟' },
+    ctaBody: { en: 'Talk to our team about the right testing and investigation plan for your next milestone.', ar: 'تحدث مع فريقنا حول خطة الاختبار والاستكشاف المناسبة لمرحلتك القادمة.' },
+    requestQuote: { en: 'Request a Quote', ar: 'اطلب عرض سعر' },
+    call: { en: 'Call +966 53 057 5880', ar: 'اتصل +966 53 057 5880' },
+  },
   standards: [
     'ASTM',
     'BS',

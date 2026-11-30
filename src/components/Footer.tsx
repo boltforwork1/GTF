@@ -11,55 +11,30 @@ export default function Footer() {
     <footer className="bg-charcoal-900 text-charcoal-100">
       <div className="container-gtf grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-extrabold tracking-tight text-brand-400">
-              {tr.brand.name}
-            </span>
-            <span className="hidden h-6 w-px bg-charcoal-700 sm:block" />
-            <span className="hidden text-[11px] font-bold uppercase tracking-[0.25em] text-white sm:block">
-              {t(tr.brand.tagline, language)}
-            </span>
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-charcoal-300">
+          <Link to="/" className="inline-flex rounded-xl bg-white px-4 py-3 shadow-sm">
+            <img src="/logo.png" alt="GTF Geotech Testing" className="h-12 w-auto object-contain" />
+          </Link>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-charcoal-300">
             {t(tr.footer.about, language)}
           </p>
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-widest text-white">
-            {t(tr.footer.quickLinks, language)}
-          </h3>
-          <ul className="mt-4 space-y-3 text-sm">
-            <li>
-              <Link to="/" className="text-charcoal-300 transition-colors hover:text-brand-400">
-                {t(tr.nav.home, language)}
-              </Link>
-            </li>
-            <li>
-              <Link to="/about" className="text-charcoal-300 transition-colors hover:text-brand-400">
-                {t(tr.nav.about, language)}
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" className="text-charcoal-300 transition-colors hover:text-brand-400">
-                {t(tr.nav.contact, language)}
-              </Link>
-            </li>
+          <h3 className="text-sm font-bold uppercase tracking-widest text-white">{t(tr.footer.quickLinks, language)}</h3>
+          <ul className="mt-5 space-y-3 text-sm">
+            <li><Link to="/" className="text-charcoal-300 transition-colors hover:text-brand-400">{t(tr.nav.home, language)}</Link></li>
+            <li><Link to="/about" className="text-charcoal-300 transition-colors hover:text-brand-400">{t(tr.nav.about, language)}</Link></li>
+            <li><Link to="/contact" className="text-charcoal-300 transition-colors hover:text-brand-400">{t(tr.nav.contact, language)}</Link></li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-widest text-white">
-            {t(tr.footer.servicesTitle, language)}
-          </h3>
-          <ul className="mt-4 space-y-3 text-sm">
-            {services.map((s) => (
-              <li key={s.id}>
-                <Link
-                  to={s.path}
-                  className="text-charcoal-300 transition-colors hover:text-brand-400"
-                >
-                  {t(s.title, language)}
+          <h3 className="text-sm font-bold uppercase tracking-widest text-white">{t(tr.footer.servicesTitle, language)}</h3>
+          <ul className="mt-5 space-y-3 text-sm">
+            {services.map((service) => (
+              <li key={service.id}>
+                <Link to={service.path} className="text-charcoal-300 transition-colors hover:text-brand-400">
+                  {t(service.title, language)}
                 </Link>
               </li>
             ))}
@@ -67,21 +42,22 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-widest text-white">
-            {t(tr.footer.contactTitle, language)}
-          </h3>
-          <ul className="mt-4 space-y-4 text-sm text-charcoal-300">
+          <h3 className="text-sm font-bold uppercase tracking-widest text-white">{t(tr.footer.contactTitle, language)}</h3>
+          <ul className="mt-5 space-y-4 text-sm text-charcoal-300">
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" />
-              {t(tr.footer.location, language)}
+              <span>{t(tr.footer.location, language)}<br />{language === 'ar' ? 'خدمة جميع مناطق المملكة' : 'Serving all of Saudi Arabia'}</span>
             </li>
             <li>
-              <a
-                href={tr.contact.phoneHref}
-                className="flex items-center gap-3 transition-colors hover:text-brand-400"
-              >
+              <a href={tr.contact.phoneHref} className="flex items-center gap-3 transition-colors hover:text-brand-400">
                 <Phone className="h-5 w-5 shrink-0 text-brand-400" />
                 <span dir="ltr">{tr.contact.phone}</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/966530575880" target="_blank" rel="noreferrer" className="flex items-center gap-3 transition-colors hover:text-brand-400">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full border border-brand-400 text-[10px] font-bold text-brand-400">W</span>
+                <span>{language === 'ar' ? 'واتساب مباشر' : 'Direct WhatsApp'}</span>
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -94,9 +70,7 @@ export default function Footer() {
 
       <div className="border-t border-charcoal-800">
         <div className="container-gtf flex flex-col items-center justify-between gap-2 py-6 text-xs text-charcoal-400 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {t(tr.footer.rights, language)}
-          </p>
+          <p>© {new Date().getFullYear()} {t(tr.footer.rights, language)}</p>
           <p className="font-semibold tracking-widest text-brand-400">ASTM · BS · AASHTO · DIN · ISO</p>
         </div>
       </div>
