@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { CheckCircle2, FlaskConical, Map, Waves } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { t, type Bilingual, type Service } from '@/i18n/translations';
@@ -25,13 +26,13 @@ const labels = {
 function IconCard({ item }: { item: IconItem }) {
   const { language } = useLanguage();
   return (
-    <article className="rounded-xl border border-charcoal-100 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
+    <motion.article whileHover={{ y: -5 }} className="rounded-xl border border-charcoal-100 bg-white p-5 transition-all duration-300 hover:border-brand-300 hover:shadow-lg">
       <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
         <item.icon className="h-5 w-5" />
       </div>
       <h3 className="mt-4 text-base font-bold text-charcoal-900">{t(item.title, language)}</h3>
       {item.body ? <p className="mt-2 text-sm leading-relaxed text-charcoal-500">{t(item.body, language)}</p> : null}
-    </article>
+    </motion.article>
   );
 }
 
@@ -40,12 +41,12 @@ function Checklist({ items }: { items: Bilingual[] }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {items.map((item, index) => (
-        <div key={item.en} className="flex items-start gap-3 rounded-xl border border-charcoal-100 bg-white p-4">
+        <motion.div key={item.en} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: index * 0.04 }} className="flex items-start gap-3 rounded-xl border border-charcoal-100 bg-white p-4">
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-600">
             {String(index + 1).padStart(2, '0')}
           </span>
           <span className="pt-1 text-sm font-semibold leading-relaxed text-charcoal-800">{t(item, language)}</span>
-        </div>
+        </motion.div>
       ))}
     </div>
   );

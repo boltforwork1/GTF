@@ -73,3 +73,49 @@
 .hero-ken-burns-paused {
   animation-play-state: paused;
 }
+
+.engineering-grid {
+  background-image: linear-gradient(rgba(35, 35, 35, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(35, 35, 35, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.section-glow {
+  background-image: radial-gradient(circle at 85% 15%, rgba(92, 169, 65, 0.15), transparent 28rem), radial-gradient(circle at 10% 90%, rgba(92, 169, 65, 0.08), transparent 24rem);
+}
+
+.marquee-shell {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

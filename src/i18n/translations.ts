@@ -120,6 +120,33 @@ export const translations = {
       ar: 'من أول عينة تربة إلى الفحص النهائي، يقدم متخصصونا بيانات هندسية موثوقة لاتخاذ قرارات واثقة.',
     },
     viewDetails: { en: 'View Details', ar: 'عرض التفاصيل' },
+    previewLabel: { en: 'Preview key capabilities', ar: 'استعرض القدرات الرئيسية' },
+    previewAll: { en: 'All services', ar: 'جميع الخدمات' },
+    previewTabs: [
+      { id: 'material-testing', title: { en: 'Material Testing', ar: 'اختبارات المواد' }, points: [{ en: 'Concrete strength & durability', ar: 'مقاومة ومتانة الخرسانة' }, { en: 'Soil and asphalt classification', ar: 'تصنيف التربة والإسفلت' }, { en: 'Certified on-site laboratories', ar: 'معامل ميدانية معتمدة' }] },
+      { id: 'geotechnical-investigation', title: { en: 'Geotechnical Investigation', ar: 'الاستكشافات الجيوتقنية' }, points: [{ en: 'Borehole drilling and SPT', ar: 'حفر الآبار واختبار SPT' }, { en: 'CPT and groundwater monitoring', ar: 'اختبار CPT ومراقبة المياه الجوفية' }, { en: 'Foundation design reports', ar: 'تقارير تصميم الأساسات' }] },
+      { id: 'topographical-survey', title: { en: 'Topographical Survey', ar: 'المسح الطبوغرافي' }, points: [{ en: 'Land and as-built surveys', ar: 'المسح البري ومسح الأعمال المنفذة' }, { en: '3D laser scanning', ar: 'المسح بالليزر ثلاثي الأبعاد' }, { en: 'Bathymetric seabed mapping', ar: 'رسم خرائط قاع البحر' }] },
+      { id: 'geological-studies', title: { en: 'Geological Studies', ar: 'الدراسات الجيولوجية' }, points: [{ en: 'Seismicity and fault studies', ar: 'دراسات النشاط الزلزالي والصدوع' }, { en: 'Landslide investigations', ar: 'دراسات الانهيارات الأرضية' }, { en: 'Rock rippability', ar: 'قابلية تفتيت الصخور' }] },
+      { id: 'building-inspection', title: { en: 'Building Inspection', ar: 'فحص المباني' }, points: [{ en: 'Structural core testing', ar: 'اختبار النواة الإنشائية' }, { en: 'Rebar locating and cover', ar: 'تحديد حديد التسليح وغطائه' }, { en: 'Crack and void monitoring', ar: 'مراقبة التشققات والفراغات' }] },
+    ],
+    sectorsEyebrow: { en: 'Sectors we serve', ar: 'القطاعات التي نخدمها' },
+    sectorsTitle: { en: 'Ground intelligence for Saudi Arabia’s defining projects', ar: 'ذكاء هندسي لمشاريع المملكة العربية السعودية' },
+    sectorsBody: { en: 'From transport corridors to coastal assets, GTF brings the right field knowledge and testing discipline to complex environments.', ar: 'من ممرات النقل إلى الأصول الساحلية، تقدم GTF المعرفة الميدانية والانضباط في الاختبار للبيئات المعقدة.' },
+    sectors: [
+      { title: { en: 'Infrastructure & Highways', ar: 'البنية التحتية والطرق' }, body: { en: 'Reliable ground and pavement data for roads, bridges, utilities, and major corridors.', ar: 'بيانات موثوقة عن التربة والرصف للطرق والجسور والمرافق والممرات الرئيسية.' }, image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=85' },
+      { title: { en: 'Oil, Gas & Petrochemicals', ar: 'النفط والغاز والبتروكيماويات' }, body: { en: 'Controlled investigation and testing for high-consequence industrial sites.', ar: 'استكشاف واختبار منضبط للمواقع الصناعية عالية الأهمية.' }, image: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&q=85' },
+      { title: { en: 'Commercial & High-Rise Towers', ar: 'الأبراج والمباني التجارية' }, body: { en: 'Foundation insight, structural checks, and quality assurance for vertical development.', ar: 'رؤية للأساسات وفحوص إنشائية وضمان جودة للتطوير الرأسي.' }, image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85' },
+      { title: { en: 'Marine, Ports & Coastal Projects', ar: 'المشاريع البحرية والموانئ' }, body: { en: 'Bathymetric, seabed, and material intelligence for work at the water’s edge.', ar: 'ذكاء مساحي وبحري ومواد للمشاريع عند حافة المياه.' }, image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1400&q=85' },
+    ],
+    processEyebrow: { en: 'Our engineering process', ar: 'منهجنا الهندسي' },
+    processTitle: { en: 'A clear path from site question to confident decision', ar: 'مسار واضح من سؤال الموقع إلى القرار الواثق' },
+    processBody: { en: 'Every assignment follows a disciplined workflow designed to make information useful, traceable, and ready for action.', ar: 'تتبع كل مهمة سير عمل منضبطاً مصمماً لجعل المعلومات مفيدة وقابلة للتتبع وجاهزة للتنفيذ.' },
+    process: [
+      { title: { en: 'Site Reconnaissance & Planning', ar: 'المعاينة الميدانية والتخطيط' }, body: { en: 'Define the question, constraints, scope, and safest route to reliable data.', ar: 'تحديد السؤال والقيود والنطاق والطريق الآمن إلى بيانات موثوقة.' } },
+      { title: { en: 'Field Drilling, Sampling & Surveying', ar: 'الحفر الميداني وأخذ العينات والمسح' }, body: { en: 'Capture representative ground, material, and spatial information in the field.', ar: 'جمع معلومات ممثلة عن الأرض والمواد والموقع في الميدان.' } },
+      { title: { en: 'Certified Lab & On-Site Testing', ar: 'الاختبارات المعملية والموقعية المعتمدة' }, body: { en: 'Apply controlled methods with results that clients and consultants can witness.', ar: 'تطبيق أساليب مضبوطة مع نتائج يمكن للعملاء والاستشاريين متابعتها.' } },
+      { title: { en: 'Geotechnical Interpretive Reports', ar: 'التقارير الهندسية والتفسيرية المعتمدة' }, body: { en: 'Turn tested evidence into clear recommendations for design and construction.', ar: 'تحويل الأدلة المختبرة إلى توصيات واضحة للتصميم والتنفيذ.' } },
+    ],
     serviceCards: [
       {
         id: 'material-testing',
@@ -204,7 +231,7 @@ export const translations = {
     stats: [
       { value: '500+', label: { en: 'Projects Delivered', ar: 'مشروع منجز' } },
       { value: '15+', label: { en: 'Years of Experience', ar: 'سنة من الخبرة' } },
-      { value: '7', label: { en: 'Certified Labs', ar: 'معامل معتمدة' } },
+      { value: '7+', label: { en: 'International Standards', ar: 'معايير دولية' } },
       { value: '100%', label: { en: 'Standards Compliant', ar: 'التزام بالمعايير' } },
     ],
   },
