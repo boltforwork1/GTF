@@ -25,7 +25,7 @@ function Logo({ scrolled }: { scrolled: boolean }) {
         <img
           src="/logo.png"
           alt="GTF Logo"
-          className={`h-11 w-auto object-contain transition-all duration-300 ${scrolled ? 'drop-shadow-none' : 'drop-shadow-[0_2px_8px_rgba(255,255,255,0.15)]'}`}
+          className={`h-14 md:h-16 w-auto object-contain transition-all duration-300 ${scrolled ? 'drop-shadow-none' : 'drop-shadow-[0_2px_8px_rgba(255,255,255,0.15)]'}`}
           onError={() => setImgFailed(true)}
         />
       )}
@@ -76,8 +76,8 @@ export default function Navbar() {
 
   const linkColor = (isActive: boolean) =>
     transparent
-      ? `text-sm font-medium transition-colors duration-200 ${isActive ? 'text-brand-400' : 'text-white hover:text-brand-400'}`
-      : `text-sm font-medium transition-colors duration-200 ${isActive ? 'text-brand-600' : 'text-[#232323] hover:text-brand-600'}`;
+      ? `text-base md:text-lg font-semibold transition-colors duration-200 ${isActive ? 'text-brand-400' : 'text-white hover:text-brand-400'}`
+      : `text-base md:text-lg font-semibold transition-colors duration-200 ${isActive ? 'text-brand-600' : 'text-[#232323] hover:text-brand-600'}`;
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) => linkColor(isActive);
 
@@ -86,12 +86,12 @@ export default function Navbar() {
     : 'fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-xl shadow-md border-b border-slate-200/80';
 
   const langBtnClass = transparent
-    ? 'flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25'
-    : 'flex items-center gap-1.5 rounded-lg border border-charcoal-200 bg-white/80 px-3 py-2 text-sm font-semibold text-charcoal-800 transition-colors hover:border-brand-500 hover:text-brand-600';
+    ? 'flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-5 py-2.5 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25'
+    : 'flex items-center gap-1.5 rounded-lg border border-charcoal-200 bg-white/80 px-5 py-2.5 text-base font-semibold text-charcoal-800 transition-colors hover:border-brand-500 hover:text-brand-600';
 
   const phoneBtnClass = transparent
-    ? 'hidden md:inline-flex items-center justify-center gap-2 rounded-lg bg-[#5CA941] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#5CA941]/30 transition-all hover:bg-[#4A8C33]'
-    : 'hidden md:inline-flex items-center justify-center gap-2 rounded-lg bg-[#5CA941] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#4A8C33] hover:shadow-lg hover:shadow-[#5CA941]/25';
+    ? 'hidden md:inline-flex items-center justify-center gap-2 rounded-lg bg-[#5CA941] px-5 py-2.5 text-base font-semibold text-white shadow-lg shadow-[#5CA941]/30 transition-all hover:bg-[#4A8C33]'
+    : 'hidden md:inline-flex items-center justify-center gap-2 rounded-lg bg-[#5CA941] px-5 py-2.5 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#4A8C33] hover:shadow-lg hover:shadow-[#5CA941]/25';
 
   const mobileBtnClass = transparent
     ? 'rounded-lg p-2 text-white transition-colors hover:bg-white/10 lg:hidden'
@@ -99,10 +99,10 @@ export default function Navbar() {
 
   return (
     <header className={headerClass}>
-      <div className="container-gtf flex h-20 items-center justify-between gap-4">
+      <div className="container-gtf flex h-20 md:h-24 items-center justify-between gap-4">
         <Logo scrolled={!transparent} />
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-8 lg:gap-10 lg:flex">
           <NavLink to="/" end className={navLinkClass}>
             {t(tr.home, language)}
           </NavLink>
