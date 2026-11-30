@@ -71,7 +71,7 @@ export function StaggerItem({ children, className = '' }: { children: ReactNode;
 
 export function AnimatedCounter({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: true, margin: '0px 0px 100px 0px', amount: 0.01 });
   const motionValue = useMotionValue(0);
   const [displayValue, setDisplayValue] = useState('0');
   const match = useMemo(() => value.match(/^([^0-9]*)([0-9]+)(.*)$/), [value]);
@@ -80,13 +80,26 @@ export function AnimatedCounter({ value }: { value: string }) {
   const suffix = match?.[3] ?? '';
 
   useEffect(() => {
-    if (!inView || !match) return;
-    const controls = animate(motionValue, target, {
-      duration: 1.6,
-      ease: 'easeOut',
-      onUpdate: (latest) => setDisplayValue(`${prefix}${Math.round(latest)}${suffix}`),
-    });
-    return () => controls.stop();
+    if (!match) return;
+
+    const start = () => {
+      const controls = animate(motionValue, target, {
+        duration: 1.6,
+        ease: 'easeOut',
+        onUpdate: (latest) => setDisplayValue(`${prefix}${Math.round(latest)}${suffix}`),
+      });
+      return () => controls.stop();
+    };
+
+    if (inView) {
+      return start();
+    }
+
+    const fallback = window.setTimeout(() => {
+      setDisplayValue(`${prefix}${target}${suffix}`);
+    }, 1000);
+
+    return () => window.clearTimeout(fallback);
   }, [inView, match, motionValue, prefix, suffix, target]);
 
   return <span ref={ref}>{match ? displayValue : value}</span>;

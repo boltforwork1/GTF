@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Globe, Menu, Phone, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
@@ -198,8 +199,8 @@ export default function Navbar() {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[60] flex h-full w-full flex-col bg-white lg:hidden">
+      {mobileOpen && createPortal(
+        <div className="fixed inset-0 z-[9999] flex w-screen h-screen flex-col bg-white overflow-y-auto lg:hidden">
           <div className="flex h-20 items-center justify-between border-b border-slate-100 bg-white px-6">
             <Link to="/" className="shrink-0" onClick={() => setMobileOpen(false)}>
               <img src="/logo.png" alt="GTF Logo" className="h-10 w-auto object-contain" />
@@ -293,7 +294,8 @@ export default function Navbar() {
               <span dir="ltr">{translations.contact.phone}</span>
             </a>
           </nav>
-        </div>
+        </div>,
+        document.body,
       )}
     </header>
   );
