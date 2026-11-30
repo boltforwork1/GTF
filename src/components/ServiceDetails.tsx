@@ -80,26 +80,6 @@ function SurveyPanel({ items, marine }: { items: Bilingual[]; marine: boolean })
   );
 }
 
-function InPagePhotos({ images, title }: { images: string[]; title: Bilingual }) {
-  const { language } = useLanguage();
-  return (
-    <div className={images.length > 1 ? 'grid gap-4 sm:grid-cols-2' : 'grid gap-4'}>
-      {images.map((img, i) => (
-        <BlurReveal key={i} delay={i * 0.1}>
-          <div className="overflow-hidden rounded-2xl shadow-lg shadow-charcoal-900/10">
-            <img
-              src={img}
-              alt={`${t(title, language)} — ${i + 1}`}
-              className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
-              loading="lazy"
-            />
-          </div>
-        </BlurReveal>
-      ))}
-    </div>
-  );
-}
-
 function MethodologySection({ steps, deliverables, deliverablesTitle }: { steps: MethodologyStep[]; deliverables: Bilingual[]; deliverablesTitle: Bilingual }) {
   const { language } = useLanguage();
   return (
@@ -115,7 +95,7 @@ function MethodologySection({ steps, deliverables, deliverablesTitle }: { steps:
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {steps.map((step, index) => (
             <motion.div
               key={step.title.en}
@@ -123,30 +103,27 @@ function MethodologySection({ steps, deliverables, deliverablesTitle }: { steps:
               whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative rounded-xl border border-charcoal-100 bg-white p-5"
+              className="rounded-xl border border-charcoal-100 bg-white p-6"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-lg font-extrabold text-white shadow-md shadow-brand-500/25">
                 {index + 1}
               </div>
-              <h3 className="mt-4 text-base font-bold text-charcoal-900">{t(step.title, language)}</h3>
+              <h3 className="mt-4 text-base font-bold text-charcoal-900 break-words">{t(step.title, language)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-charcoal-500">{t(step.body, language)}</p>
-              {index < steps.length - 1 && (
-                <div className="absolute -bottom-3 start-5 hidden h-6 w-px bg-brand-200 lg:block" />
-              )}
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-8 rounded-xl border border-brand-200 bg-brand-50/50 p-6">
+        <div className="mt-8 rounded-xl border border-brand-200 bg-brand-50/50 p-6 md:p-8">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
               <FileText className="h-5 w-5" />
             </span>
             <h3 className="text-lg font-bold text-charcoal-900">{t(deliverablesTitle, language)}</h3>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {deliverables.map((item) => (
-              <div key={item.en} className="flex items-start gap-3 rounded-lg bg-white p-3 text-sm font-medium text-charcoal-700">
+              <div key={item.en} className="flex items-start gap-3 rounded-lg bg-white p-4 text-sm font-medium leading-relaxed text-charcoal-700">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
                 <span>{t(item, language)}</span>
               </div>
@@ -172,10 +149,6 @@ export default function ServiceDetails({ service }: { service: Service }) {
           <p className="mt-5 text-base leading-[1.9] text-charcoal-600 sm:text-lg">{t(content.overview, language)}</p>
         </section>
       </BlurReveal>
-
-      {content.inPageImages && content.inPageImages.length > 0 ? (
-        <InPagePhotos images={content.inPageImages} title={service.title} />
-      ) : null}
 
       {content.materials ? (
         <BlurReveal>

@@ -5,6 +5,8 @@ import { ChevronLeft, ChevronRight, MoveRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { t, translations, type Bilingual } from '@/i18n/translations';
 
+const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=2400&q=80';
+
 interface Slide {
   path: string;
   eyebrow: Bilingual;
@@ -25,7 +27,7 @@ const slides: Slide[] = [
       ar: 'استكشافات سطحية وباطنية، وحفر الآبار، وتقارير تصميم الأساسات في جميع أنحاء المملكة العربية السعودية.',
     },
     image:
-      'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=2400&q=80',
   },
   {
     path: '/services/material-testing',
@@ -36,7 +38,7 @@ const slides: Slide[] = [
       ar: 'اختبارات معتمدة في المعمل وفي الموقع للخرسانة والتربة والإسفلت والحديد والركام والمياه.',
     },
     image:
-      'https://images.unsplash.com/photo-1554301187?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=2400&q=80',
   },
   {
     path: '/services/topographical-survey',
@@ -50,7 +52,7 @@ const slides: Slide[] = [
       ar: 'رف مساحي دقيق، ومسح بالليزر ثلاثي الأبعاد، ورسم خرائط قاع البحر بحزمة متعددة الأشعة.',
     },
     image:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=80',
   },
   {
     path: '/services/geological-studies',
@@ -61,7 +63,7 @@ const slides: Slide[] = [
       ar: 'النشاط الزلزالي، ودراسات الصدوع، وقابلية تقطيع الصخور، واستكشاف الثروات المعدنية.',
     },
     image:
-      'https://images.unsplash.com/photo-1583674581788-cb2a9c3e1d92?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1454944338482-a69bb95894af?auto=format&fit=crop&w=2400&q=80',
   },
   {
     path: '/services/building-inspection',
@@ -72,7 +74,7 @@ const slides: Slide[] = [
       ar: 'اختبار نوات الخرسانة، وتحديد مواقع حديد التسليح، ومراقبة التشققات الخرسانية.',
     },
     image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=85',
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80',
   },
 ];
 
@@ -153,6 +155,12 @@ export default function HeroSlider() {
             alt={t(slide.title, language)}
             className={`h-full w-full object-cover ${i === active ? 'hero-ken-burns' : ''}`}
             loading={i === 0 ? 'eager' : 'lazy'}
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.src !== FALLBACK_IMAGE) {
+                img.src = FALLBACK_IMAGE;
+              }
+            }}
           />
           {dir === 'rtl' ? (
             <div className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/50 to-black/25" />

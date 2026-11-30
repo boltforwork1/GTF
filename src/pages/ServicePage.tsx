@@ -33,12 +33,12 @@ export default function ServicePage({ service }: { service: Service }) {
       />
 
       <section className="engineering-grid bg-surface">
-        <div className="container-gtf grid gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
-          <BlurReveal direction="right" className="min-w-0 rounded-2xl border border-charcoal-100 bg-white p-6 shadow-sm sm:p-10">
+        <div className="container-gtf grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-start">
+          <BlurReveal direction="right" className="min-w-0 lg:col-span-9 rounded-2xl border border-charcoal-100 bg-white p-6 shadow-sm sm:p-10">
             <ServiceDetails service={service} />
           </BlurReveal>
 
-          <Stagger className="space-y-6 lg:sticky lg:top-28">
+          <Stagger className="space-y-6 lg:col-span-3 lg:sticky lg:top-28">
             <StaggerItem className="rounded-2xl border border-charcoal-100 bg-white p-5 shadow-sm">
               <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-charcoal-500">{t(labels.services, language)}</h2>
               <nav className="mt-4 space-y-1" aria-label={t(labels.services, language)}>
