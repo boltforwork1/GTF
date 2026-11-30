@@ -1,5 +1,7 @@
 import { Building2, Globe2, Lightbulb, ShieldCheck, Target, Users } from 'lucide-react';
+import { motion } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';
+import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { t, translations } from '@/i18n/translations';
 
@@ -45,68 +47,97 @@ export default function About() {
         image="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2400&q=85"
       />
 
-      <section className="bg-white">
+      <section className="engineering-grid bg-white">
         <div className="container-gtf grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
+          <Reveal direction="left">
             <p className="section-eyebrow">{t(aboutPage.profileEyebrow, language)}</p>
             <h2 className="section-title mt-3">{t(aboutPage.profileTitle, language)}</h2>
             <p className="mt-5 text-base leading-[1.9] text-charcoal-600 sm:text-lg">{t(aboutPage.profileBody, language)}</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
               {aboutPage.values.map((value) => (
-                <div key={value.title.en} className="rounded-xl border border-charcoal-100 bg-surface p-4">
-                  <value.icon className="h-6 w-6 text-brand-500" />
-                  <h3 className="mt-3 text-sm font-bold text-charcoal-900">{t(value.title, language)}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-charcoal-500">{t(value.body, language)}</p>
-                </div>
+                <StaggerItem key={value.title.en}>
+                  <motion.div whileHover={{ y: -4 }} className="rounded-xl border border-charcoal-100 bg-surface p-4 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-900/5">
+                    <value.icon className="h-6 w-6 text-brand-500" />
+                    <h3 className="mt-3 text-sm font-bold text-charcoal-900">{t(value.title, language)}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-charcoal-500">{t(value.body, language)}</p>
+                  </motion.div>
+                </StaggerItem>
               ))}
+            </Stagger>
+          </Reveal>
+
+          <Reveal direction="right" className="relative">
+            <div className="overflow-hidden rounded-2xl shadow-2xl shadow-charcoal-900/15">
+              <motion.img
+                src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1600&q=85"
+                alt="GTF engineering team at work"
+                className="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+                whileHover={{ scale: 1.04 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              />
             </div>
-          </div>
-          <div className="relative overflow-hidden rounded-2xl shadow-2xl shadow-charcoal-900/15">
-            <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1600&q=85" alt="GTF engineering team at work" className="aspect-[4/3] w-full object-cover" loading="lazy" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal-900/80 to-transparent p-6 pt-20 text-white">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-300">GTF</p>
               <p className="mt-1 text-lg font-bold">{language === 'ar' ? 'خبرة تبدأ من الأساس' : 'Expertise from the foundation up'}</p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-surface">
+      <section className="engineering-grid bg-surface">
         <div className="container-gtf grid gap-10 py-20 lg:grid-cols-2 lg:items-center">
-          <div className="overflow-hidden rounded-2xl shadow-xl">
-            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=85" alt="Saudi construction project" className="aspect-[4/3] w-full object-cover" loading="lazy" />
-          </div>
-          <div>
+          <Reveal direction="left" className="overflow-hidden rounded-2xl shadow-xl">
+            <motion.img
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=85"
+              alt="Saudi construction project"
+              className="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+              whileHover={{ scale: 1.04 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </Reveal>
+          <Reveal direction="right">
             <p className="section-eyebrow">{t(aboutPage.coverageEyebrow, language)}</p>
             <h2 className="section-title mt-3">{t(aboutPage.coverageTitle, language)}</h2>
             <p className="mt-5 text-base leading-[1.9] text-charcoal-600">{t(aboutPage.coverageBody, language)}</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm"><Globe2 className="mt-0.5 h-6 w-6 shrink-0 text-brand-500" /><div><h3 className="font-bold text-charcoal-900">{language === 'ar' ? 'تغطية المملكة' : 'KSA coverage'}</h3><p className="mt-1 text-sm text-charcoal-500">{language === 'ar' ? 'من المنطقة الشرقية إلى جميع المناطق.' : 'From the Eastern Province to every region.'}</p></div></div>
-              <div className="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm"><Building2 className="mt-0.5 h-6 w-6 shrink-0 text-brand-500" /><div><h3 className="font-bold text-charcoal-900">{language === 'ar' ? 'كل القطاعات' : 'Every sector'}</h3><p className="mt-1 text-sm text-charcoal-500">{language === 'ar' ? 'جهات حكومية ومشاريع خاصة.' : 'Government and private projects.'}</p></div></div>
-            </div>
-          </div>
+            <Stagger className="mt-8 grid gap-4 sm:grid-cols-2">
+              <StaggerItem>
+                <motion.div whileHover={{ y: -4 }} className="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-lg"><Globe2 className="mt-0.5 h-6 w-6 shrink-0 text-brand-500" /><div><h3 className="font-bold text-charcoal-900">{language === 'ar' ? 'تغطية المملكة' : 'KSA coverage'}</h3><p className="mt-1 text-sm text-charcoal-500">{language === 'ar' ? 'من المنطقة الشرقية إلى جميع المناطق.' : 'From the Eastern Province to every region.'}</p></div></motion.div>
+              </StaggerItem>
+              <StaggerItem>
+                <motion.div whileHover={{ y: -4 }} className="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-lg"><Building2 className="mt-0.5 h-6 w-6 shrink-0 text-brand-500" /><div><h3 className="font-bold text-charcoal-900">{language === 'ar' ? 'كل القطاعات' : 'Every sector'}</h3><p className="mt-1 text-sm text-charcoal-500">{language === 'ar' ? 'جهات حكومية ومشاريع خاصة.' : 'Government and private projects.'}</p></div></motion.div>
+              </StaggerItem>
+            </Stagger>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-charcoal-900 py-20 text-white sm:py-24">
+      <section className="bg-charcoal-900 py-20 text-white section-glow sm:py-24">
         <div className="container-gtf grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
+          <Reveal direction="left">
             <p className="section-eyebrow !text-brand-400">{t(aboutPage.missionEyebrow, language)}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t(aboutPage.missionTitle, language)}</h2>
             <p className="mt-5 max-w-xl text-base leading-[1.9] text-charcoal-300">{t(aboutPage.missionBody, language)}</p>
             <div className="mt-8 flex items-center gap-3 text-brand-300"><Lightbulb className="h-5 w-5" /><span className="text-sm font-semibold">{language === 'ar' ? 'نطور طرقنا باستمرار' : 'Always improving our methods'}</span></div>
-          </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {tr.standards.map((standard) => <div key={standard} className="flex min-h-28 items-center justify-center rounded-xl border border-charcoal-700 bg-charcoal-800 px-3 text-center text-xl font-extrabold text-brand-300 transition-colors hover:border-brand-500">{standard}</div>)}
-          </div>
+          </Reveal>
+          <Stagger className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {tr.standards.map((standard) => (
+              <StaggerItem key={standard}>
+                <motion.div whileHover={{ y: -4, borderColor: '#5CA941' }} className="flex min-h-28 items-center justify-center rounded-xl border border-charcoal-700 bg-charcoal-800 px-3 text-center text-xl font-extrabold text-brand-300 transition-colors">{standard}</motion.div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="engineering-grid bg-white py-16">
         <div className="container-gtf text-center">
-          <p className="section-eyebrow justify-center">{t(aboutPage.standardsEyebrow, language)}</p>
-          <h2 className="section-title mt-3">{t(aboutPage.standardsTitle, language)}</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-charcoal-500">{t(aboutPage.standardsBody, language)}</p>
+          <Reveal>
+            <p className="section-eyebrow justify-center">{t(aboutPage.standardsEyebrow, language)}</p>
+            <h2 className="section-title mt-3">{t(aboutPage.standardsTitle, language)}</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-charcoal-500">{t(aboutPage.standardsBody, language)}</p>
+          </Reveal>
         </div>
       </section>
     </>

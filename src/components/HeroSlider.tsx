@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, MoveRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { t, translations, type Bilingual } from '@/i18n/translations';
@@ -69,6 +70,20 @@ const slides: Slide[] = [
   },
 ];
 
+const easeOut = [0.22, 1, 0.36, 1] as const;
+
+const containerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+  exit: { transition: { staggerChildren: 0.04, staggerDirection: -1 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeOut } },
+  exit: { opacity: 0, y: -16, transition: { duration: 0.35, ease: easeOut } },
+};
+
 export default function HeroSlider() {
   const { language, dir } = useLanguage();
   const [active, setActive] = useState(0);
@@ -97,9 +112,9 @@ export default function HeroSlider() {
     };
   }, [paused, active]);
 
-  // RTL-aware arrow directions
   const PrevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
   const NextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
+  const activeSlide = slides[active];
 
   return (
     <section
@@ -111,17 +126,13 @@ export default function HeroSlider() {
       {slides.map((slide, i) => (
         <div
           key={slide.path}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
-            i === active ? 'z-10 opacity-100' : 'z-0 opacity-0'
-          }`}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-out ${i === active ? 'z-10 opacity-100' : 'z-0 opacity-0'}`}
           aria-hidden={i !== active}
         >
           <img
             src={slide.image}
             alt={t(slide.title, language)}
-            className={`h-full w-full object-cover ${
-              i === active && !paused ? 'hero-ken-burns' : ''
-            } ${i === active && paused ? 'hero-ken-burns hero-ken-burns-paused' : ''}`}
+            className={`h-full w-full object-cover ${i === active && !paused ? 'hero-ken-burns' : ''} ${i === active && paused ? 'hero-ken-burns hero-ken-burns-paused' : ''}`}
             loading={i === 0 ? 'eager' : 'lazy'}
           />
           <div className="absolute inset-0 bg-hero-gradient" />
@@ -130,42 +141,46 @@ export default function HeroSlider() {
       ))}
 
       <div className="container-gtf relative z-20 flex h-full items-center">
-        {slides.map((slide, i) =>
-          i === active ? (
-            <div key={slide.path} className="max-w-2xl pt-16">
-              <p
-                className="animate-fade-up inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm"
-                style={{ animationDelay: '0.05s' }}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="max-w-2xl pt-16"
+          >
+            <motion.p
+              variants={itemVariants}
+              className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm"
+            >
+              {t(translations.hero.badge, language)}
+            </motion.p>
+            <motion.h1
+              variants={itemVariants}
+              className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
+              {t(activeSlide.title, language)}
+            </motion.h1>
+            <motion.p
+              variants={itemVariants}
+              className="mt-5 max-w-xl text-base leading-relaxed text-charcoal-100 sm:text-lg"
+            >
+              {t(activeSlide.subtitle, language)}
+            </motion.p>
+            <motion.div variants={itemVariants} className="mt-8">
+              <Link
+                to={activeSlide.path}
+                className="btn-primary group !px-7 !py-3.5 text-base"
               >
-                {t(translations.hero.badge, language)}
-              </p>
-              <h1
-                className="animate-fade-up mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl"
-                style={{ animationDelay: '0.15s' }}
-              >
-                {t(slide.title, language)}
-              </h1>
-              <p
-                className="animate-fade-up mt-5 max-w-xl text-base leading-relaxed text-charcoal-100 sm:text-lg"
-                style={{ animationDelay: '0.25s' }}
-              >
-                {t(slide.subtitle, language)}
-              </p>
-              <div className="animate-fade-up mt-8" style={{ animationDelay: '0.35s' }}>
-                <Link
-                  to={slide.path}
-                  className="btn-primary group !px-7 !py-3.5 text-base"
-                >
-                  {t(translations.hero.cta, language)}
-                  <MoveRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-                </Link>
-              </div>
-            </div>
-          ) : null,
-        )}
+                {t(translations.hero.cta, language)}
+                <MoveRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              </Link>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      {/* Navigation arrows */}
       <button
         type="button"
         onClick={prev}
@@ -183,7 +198,6 @@ export default function HeroSlider() {
         <NextIcon className="h-6 w-6" />
       </button>
 
-      {/* Progress indicators */}
       <div className="absolute bottom-8 z-30 flex w-full items-center justify-center gap-3">
         {slides.map((slide, i) => (
           <button
@@ -195,9 +209,7 @@ export default function HeroSlider() {
           >
             <span
               key={`${i}-${active}-${paused}`}
-              className={`absolute inset-y-0 bg-brand-400 ${
-                i === active ? 'animate-progress-fill' : 'w-0'
-              }`}
+              className={`absolute inset-y-0 bg-brand-400 ${i === active ? 'animate-progress-fill' : 'w-0'}`}
               style={
                 i === active
                   ? { animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }

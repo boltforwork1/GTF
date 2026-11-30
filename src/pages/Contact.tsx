@@ -1,6 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
+import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { services, t, translations, type Bilingual } from '@/i18n/translations';
 
@@ -103,30 +105,40 @@ export default function Contact() {
         image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2400&q=85"
       />
 
-      <section className="bg-surface">
+      <section className="engineering-grid bg-surface">
         <div className="container-gtf grid gap-10 py-16 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-          <div className="space-y-4 lg:sticky lg:top-28">
-            <a href={tr.contact.phoneHref} className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><Phone className="h-5 w-5" /></span>
-              <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.phoneCard)}</p><p dir="ltr" className="mt-1 font-bold text-charcoal-900">{tr.contact.phone}</p></div>
-            </a>
-            <a href="https://wa.me/966530575880" target="_blank" rel="noreferrer" className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><MessageCircle className="h-5 w-5" /></span>
-              <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.whatsappCard)}</p><p dir="ltr" className="mt-1 font-bold text-charcoal-900">{language === 'ar' ? 'تواصل معنا مباشرة' : 'Chat with us directly'}</p></div>
-            </a>
-            <a href="mailto:info@gtf.com.sa" className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><Mail className="h-5 w-5" /></span>
-              <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.emailCard)}</p><p className="mt-1 font-bold text-charcoal-900">info@gtf.com.sa</p></div>
-            </a>
-            <div className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><MapPin className="h-5 w-5" /></span>
-              <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.locationCard)}</p><p className="mt-1 font-bold leading-relaxed text-charcoal-900">{t(tr.footer.location, language)}<br />{language === 'ar' ? 'خدمة جميع مناطق المملكة' : 'Serving all regions of KSA'}</p></div>
-            </div>
-          </div>
+          <Stagger className="space-y-4 lg:sticky lg:top-28">
+            <StaggerItem>
+              <motion.a whileHover={{ y: -3 }} href={tr.contact.phoneHref} className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm transition-colors duration-300 hover:border-brand-300 hover:shadow-lg">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><Phone className="h-5 w-5" /></span>
+                <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.phoneCard)}</p><p dir="ltr" className="mt-1 font-bold text-charcoal-900">{tr.contact.phone}</p></div>
+              </motion.a>
+            </StaggerItem>
+            <StaggerItem>
+              <motion.a whileHover={{ y: -3 }} href="https://wa.me/966530575880" target="_blank" rel="noreferrer" className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm transition-colors duration-300 hover:border-brand-300 hover:shadow-lg">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><MessageCircle className="h-5 w-5" /></span>
+                <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.whatsappCard)}</p><p dir="ltr" className="mt-1 font-bold text-charcoal-900">{language === 'ar' ? 'تواصل معنا مباشرة' : 'Chat with us directly'}</p></div>
+              </motion.a>
+            </StaggerItem>
+            <StaggerItem>
+              <motion.a whileHover={{ y: -3 }} href="mailto:info@gtf.com.sa" className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm transition-colors duration-300 hover:border-brand-300 hover:shadow-lg">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><Mail className="h-5 w-5" /></span>
+                <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.emailCard)}</p><p className="mt-1 font-bold text-charcoal-900">info@gtf.com.sa</p></div>
+              </motion.a>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="flex items-start gap-4 rounded-xl border border-charcoal-100 bg-white p-5 shadow-sm">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><MapPin className="h-5 w-5" /></span>
+                <div><p className="text-sm font-semibold text-charcoal-500">{label(labels.locationCard)}</p><p className="mt-1 font-bold leading-relaxed text-charcoal-900">{t(tr.footer.location, language)}<br />{language === 'ar' ? 'خدمة جميع مناطق المملكة' : 'Serving all regions of KSA'}</p></div>
+              </div>
+            </StaggerItem>
+          </Stagger>
 
-          <div className="rounded-2xl border border-charcoal-100 bg-white p-6 shadow-sm sm:p-8">
+          <Reveal direction="right" className="rounded-2xl border border-charcoal-100 bg-white p-6 shadow-sm sm:p-8">
             <div className="mb-8 border-b border-charcoal-100 pb-6"><p className="section-eyebrow">{language === 'ar' ? 'طلب عرض سعر' : 'Request a quote'}</p><h2 className="section-title mt-3">{language === 'ar' ? 'أخبرنا عن مشروعك' : 'Tell us about your project'}</h2></div>
-            {sent ? <div role="status" className="mb-6 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-800">{label(labels.success)}</div> : null}
+            <AnimatePresence>
+              {sent ? <motion.div role="status" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mb-6 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-800">{label(labels.success)}</motion.div> : null}
+            </AnimatePresence>
             {error ? <div role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div> : null}
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -151,11 +163,11 @@ export default function Contact() {
                 <textarea id="details" name="details" value={form.details} onChange={updateField} required rows={5} placeholder={label(labels.detailsPh)} className="w-full resize-none rounded-lg border border-charcoal-200 px-4 py-3 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <button type="submit" className="btn-primary group"><Send className="h-4 w-4" />{label(labels.submit)}</button>
+                <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" className="btn-primary group"><Send className="h-4 w-4" />{label(labels.submit)}</motion.button>
                 <button type="button" onClick={sendViaWhatsApp} className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-200 bg-brand-50 px-5 py-3 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-100"><MessageCircle className="h-4 w-4" />{label(labels.whatsapp)}</button>
               </div>
             </form>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
