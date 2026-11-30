@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import ChatAssistant from '@/components/ChatAssistant';
 import ScrollToTop from '@/components/ScrollToTop';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { services } from '@/i18n/translations';
@@ -36,7 +36,7 @@ function AppRoutes() {
         </Suspense>
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <ChatAssistant />
     </div>
   );
 }
