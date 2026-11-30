@@ -5,7 +5,8 @@ import { ChevronLeft, ChevronRight, MoveRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { t, translations, type Bilingual } from '@/i18n/translations';
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=2400&q=80';
+const FALLBACK_IMAGE =
+  'https://images.pexels.com/photos/7910062/pexels-photo-7910062.jpeg?auto=compress&cs=tinysrgb&w=2400';
 
 interface Slide {
   path: string;
@@ -27,7 +28,7 @@ const slides: Slide[] = [
       ar: 'استكشافات سطحية وباطنية، وحفر الآبار، وتقارير تصميم الأساسات في جميع أنحاء المملكة العربية السعودية.',
     },
     image:
-      'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=2400&q=80',
+      'https://images.pexels.com/photos/7910062/pexels-photo-7910062.jpeg?auto=compress&cs=tinysrgb&w=2400',
   },
   {
     path: '/services/material-testing',
@@ -38,7 +39,7 @@ const slides: Slide[] = [
       ar: 'اختبارات معتمدة في المعمل وفي الموقع للخرسانة والتربة والإسفلت والحديد والركام والمياه.',
     },
     image:
-      'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=2400&q=80',
+      'https://images.pexels.com/photos/16442863/pexels-photo-16442863/free-photo-of-achilles-series-by-testing.jpeg?auto=compress&cs=tinysrgb&w=2400',
   },
   {
     path: '/services/topographical-survey',
@@ -52,7 +53,7 @@ const slides: Slide[] = [
       ar: 'رف مساحي دقيق، ومسح بالليزر ثلاثي الأبعاد، ورسم خرائط قاع البحر بحزمة متعددة الأشعة.',
     },
     image:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=80',
+      'https://images.pexels.com/photos/5802822/pexels-photo-5802822.jpeg?auto=compress&cs=tinysrgb&w=2400',
   },
   {
     path: '/services/geological-studies',
@@ -63,7 +64,7 @@ const slides: Slide[] = [
       ar: 'النشاط الزلزالي، ودراسات الصدوع، وقابلية تقطيع الصخور، واستكشاف الثروات المعدنية.',
     },
     image:
-      'https://images.unsplash.com/photo-1454944338482-a69bb95894af?auto=format&fit=crop&w=2400&q=80',
+      'https://images.pexels.com/photos/29972124/pexels-photo-29972124/free-photo-of-stunning-aerial-view-of-the-grand-canyon.jpeg?auto=compress&cs=tinysrgb&w=2400',
   },
   {
     path: '/services/building-inspection',
@@ -74,7 +75,7 @@ const slides: Slide[] = [
       ar: 'اختبار نوات الخرسانة، وتحديد مواقع حديد التسليح، ومراقبة التشققات الخرسانية.',
     },
     image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80',
+      'https://images.pexels.com/photos/38763816/pexels-photo-38763816.jpeg?auto=compress&cs=tinysrgb&w=2400',
   },
 ];
 
