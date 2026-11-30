@@ -256,6 +256,129 @@ export const translations = {
     phone: '+966 53 057 5880',
     phoneHref: 'tel:+966530575880',
   },
+  servicesPage: {
+    eyebrow: { en: 'Our Services', ar: 'خدماتنا' },
+    title: { en: 'Engineering expertise across five core divisions', ar: 'خبرة هندسية عبر خمسة قطاعات رئيسية' },
+    subtitle: {
+      en: 'From the ground beneath your project to the structures above it, GTF delivers certified testing, investigation, and surveying backed by international standards.',
+      ar: 'من الأرض التي يرتكز عليها مشروعك إلى المنشآت فوقها، تقدم GTF اختبارات واستكشافات ومسوحات معتمدة مدعومة بالمعايير العالمية.',
+    },
+    overviewEyebrow: { en: 'Divisions', ar: 'القطاعات' },
+    overviewTitle: { en: 'Explore our five engineering divisions', ar: 'اكتشف قطاعاتنا الهندسية الخمسة' },
+    explore: { en: 'Explore Full Service', ar: 'اكتشف الخدمة كاملة' },
+    capabilities: { en: 'Key capabilities', ar: 'القدرات الرئيسية' },
+    standards: { en: 'Compliance standards', ar: 'معايير الالتزام' },
+    divisionContent: [
+      {
+        id: 'material-testing',
+        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85',
+        capabilities: [
+          { en: 'Concrete, soil, asphalt, steel, aggregates, water & cement', ar: 'الخرسانة والتربة والإسفلت والحديد والركام والمياه والأسمنت' },
+          { en: 'Certified on-site laboratory setup', ar: 'إنشاء معامل ميدانية معتمدة' },
+          { en: 'Fresh & hardened concrete performance', ar: 'أداء الخرسانة الطازجة والمتصلدة' },
+          { en: 'Mix design verification & quality control', ar: 'التحقق من تصميم الخلطات وضبط الجودة' },
+        ],
+      },
+      {
+        id: 'geotechnical-investigation',
+        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=85',
+        capabilities: [
+          { en: 'Borehole drilling & SPT/CPT testing', ar: 'حفر الآبار واختبارات SPT وCPT' },
+          { en: 'Geophysical & photogrammetric methods', ar: 'الطرق الجيوفيزيائية والتصوير الفوتوغرامتري' },
+          { en: 'Groundwater monitoring & analysis', ar: 'مراقبة وتحليل المياه الجوفية' },
+          { en: 'Foundation design recommendation reports', ar: 'تقارير توصيات تصميم الأساسات' },
+        ],
+      },
+      {
+        id: 'topographical-survey',
+        image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=85',
+        capabilities: [
+          { en: 'Precision land & as-built surveying', ar: 'المسح البري ومسح الأعمال المنفذة بدقة' },
+          { en: '3D laser scanning & point cloud modeling', ar: 'المسح بالليزر ثلاثي الأبعاد ونمذجة النقاط' },
+          { en: 'Multi-beam bathymetric seabed mapping', ar: 'رسم خرائط قاع البحر بحزمة متعددة الأشعة' },
+          { en: 'Setting-out & spatial control for construction', ar: 'التخطيط المكاني والتحكم لأعمال البناء' },
+        ],
+      },
+      {
+        id: 'geological-studies',
+        image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=85',
+        capabilities: [
+          { en: 'Seismicity & fault investigations', ar: 'دراسات النشاط الزلزالي والصدوع' },
+          { en: 'Rock rippability & excavatability', ar: 'قابلية تفتيت وحفر الصخور' },
+          { en: 'Landslide & slope stability analysis', ar: 'تحليل الانهيارات الأرضية واستقرار المنحدرات' },
+          { en: 'Mineral resource exploration', ar: 'استكشاف الثروات المعدنية' },
+        ],
+      },
+      {
+        id: 'building-inspection',
+        image: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1600&q=85',
+        capabilities: [
+          { en: 'Structural core extraction & testing', ar: 'استخراج واختبار النواة الإنشائية' },
+          { en: 'Rebar locating & concrete cover measurement', ar: 'تحديد حديد التسليح وقياس غطاء الخرسانة' },
+          { en: 'Ultrasonic & Schmidt hammer testing', ar: 'اختبارات الموجات فوق الصوتية ومطرقة شميدت' },
+          { en: 'Crack & void monitoring systems', ar: 'أنظمة مراقبة التشققات والفراغات' },
+        ],
+      },
+    ],
+  },
+  qhse: {
+    eyebrow: { en: 'QHSE & Vision 2030', ar: 'الجودة والسلامة ورؤية 2030' },
+    title: { en: 'Zero-incident safety culture aligned with Saudi Vision 2030', ar: 'ثقافة سلامة خالية من الحوادث متوافقة مع رؤية المملكة 2030' },
+    body: {
+      en: "GTF's quality, health, safety, and environmental framework is engineered to protect people, deliver defensible data, and support the Kingdom's most ambitious infrastructure programmes.",
+      ar: 'إطار الجودة والصحة والسلامة والبيئة لدى GTF مصمم لحماية الأشخاص وتقديم بيانات موثوقة ودعم أبرز برامج البنية التحتية في المملكة.',
+    },
+    points: [
+      { title: { en: 'Zero-Incident Safety Culture', ar: 'ثقافة السلامة خالية من الحوادث' }, body: { en: 'Every field and lab operation follows strict HSE protocols with daily risk assessments and continuous training.', ar: 'تتبع كل عمليات الموقع والمعمل بروتوكولات صارمة للسلامة مع تقييمات مخاطر يومية وتدريب مستمر.' } },
+      { title: { en: 'ISO-Aligned Quality Assurance', ar: 'ضمان جودة متوافق مع ISO' }, body: { en: 'Documented QA/QC procedures ensure every test result is traceable, reproducible, and audit-ready.', ar: 'تضمن إجراءات ضبط وضمان الجودة الموثقة أن كل نتيجة اختبار قابلة للتتبع والتكرار والتدقيق.' } },
+      { title: { en: 'Calibrated Laboratory Equipment', ar: 'معدات معملية معايرة' }, body: { en: 'All instruments are regularly calibrated to national and international reference standards.', ar: 'تتم معايرة جميع الأجهزة بانتظام وفقاً لمعايير المرجعية الوطنية والدولية.' } },
+      { title: { en: 'Vision 2030 Infrastructure Support', ar: 'دعم بنية رؤية 2030' }, body: { en: "GTF plays an active role in KSA's mega-infrastructure and giga-project developments across all regions.", ar: 'تلعب GTF دوراً نشطاً في تطوير البنية التحتية الكبرى والمشاريع العملاقة في جميع مناطق المملكة.' } },
+    ],
+  },
+  fleet: {
+    eyebrow: { en: 'Technical Infrastructure', ar: 'البنية التقنية' },
+    title: { en: 'Fleet, drilling rigs & laboratory capabilities', ar: 'الأسطول وحفر الآبار وقدرات المعامل' },
+    body: {
+      en: "GTF's technical infrastructure spans the full chain from deep ground investigation to high-precision surveying and on-site material testing.",
+      ar: 'تمتد البنية التقنية لـ GTF عبر السلسلة الكاملة من الاستكشاف العميق إلى المسح عالي الدقة واختبار المواد في الموقع.',
+    },
+    items: [
+      { title: { en: 'Rotary & Core Drilling Rigs', ar: 'حفر الدوران والنواة' }, body: { en: 'Multiple rotary and core drilling rigs capable of reaching deep strata for geotechnical and geological investigation.', ar: 'حفر دوران ونواة متعددة قادرة على الوصول إلى الطبقات العميقة للاستكشاف الجيوتقني والجيولوجي.' }, image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85', icon: 'Drill' },
+      { title: { en: 'Accredited Soil, Concrete & Asphalt Labs', ar: 'معامل تربة وخرسانة وإسفلت معتمدة' }, body: { en: 'Fully equipped laboratories for comprehensive material testing to international standards.', ar: 'معامل مجهزة بالكامل لاختبار شامل للمواد وفقاً للمعايير العالمية.' }, image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85', icon: 'FlaskConical' },
+      { title: { en: '3D Laser Scanners & Multi-Beam Sonar', ar: 'ماسحات ليزر ثلاثية الأبعاد وسونار متعدد الأشعة' }, body: { en: 'Advanced spatial capture technology for terrestrial and bathymetric survey applications.', ar: 'تقنية متقدمة لالتقاط المعلومات المكانية لتطبيقات المسح البري والبحري.' }, image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85', icon: 'ScanLine' },
+      { title: { en: 'Mobile On-Site Testing Units', ar: 'وحدات اختبار ميدانية متنقلة' }, body: { en: 'Self-contained mobile laboratories that bring certified testing directly to active project sites.', ar: 'معامل متنقلة مستقلة تنقل الاختبارات المعتمدة مباشرة إلى مواقع المشاريع النشطة.' }, image: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1000&q=85', icon: 'Truck' },
+    ],
+  },
+  faq: {
+    eyebrow: { en: 'Frequently Asked Questions', ar: 'الأسئلة الشائعة' },
+    title: { en: 'Answers to common client questions', ar: 'إجابات على الأسئلة الشائعة للعملاء' },
+    body: {
+      en: 'Everything you need to know about working with GTF across Saudi Arabia.',
+      ar: 'كل ما تحتاج معرفته عن العمل مع GTF في جميع أنحاء المملكة العربية السعودية.',
+    },
+    items: [
+      {
+        q: { en: 'How fast can GTF mobilize an on-site laboratory?', ar: 'ما مدى سرعة تفعيل GTF لمعمل ميداني؟' },
+        a: { en: 'Depending on the scope and location, GTF can mobilize a project-specific on-site laboratory within days of contract award, ranging from basic site-testing facilities to fully equipped dedicated labs.', ar: 'بناءً على النطاق والموقع، تستطيع GTF تفعيل معمل ميداني مخصص للمشروع خلال أيام من توقيع العقد، بدءاً من مرافق الاختبار الأساسية وحتى المعامل المتكاملة المجهزة بالكامل.' },
+      },
+      {
+        q: { en: 'Do you cover all regions of Saudi Arabia?', ar: 'هل تغطون جميع مناطق المملكة العربية السعودية؟' },
+        a: { en: 'Yes. While our base is in the Eastern Province, our drilling rigs, survey teams, and mobile labs operate across all regions of the Kingdom, supporting government and private sector projects nationwide.', ar: 'نعم. بينما يقع مقرنا في المنطقة الشرقية، تعمل حفرنا وفرق المسح والمعامل المتنقلة في جميع مناطق المملكة، وتدعم المشاريع الحكومية والخاصة على مستوى الوطن.' },
+      },
+      {
+        q: { en: 'Which international standards do your reports comply with?', ar: 'ما المعايير العالمية التي تتوافق معها تقاريركم؟' },
+        a: { en: 'Our testing and reporting strictly follow ASTM, BS, BS EN, AASHTO, CIRIA, DIN, and ISO standards, as well as client-specified methods. All procedures are documented and audit-ready.', ar: 'تتبع اختباراتنا وتقاريرنا بصرامة معايير ASTM وBS وBS EN وAASHTO وCIRIA وDIN وISO، بالإضافة إلى طرق يحددها العميل. جميع الإجراءات موثقة وجاهزة للتدقيق.' },
+      },
+      {
+        q: { en: 'How are geotechnical reports delivered?', ar: 'كيف يتم تسليم التقارير الجيوتقنية؟' },
+        a: { en: 'Reports are delivered as professionally bound documents with digital copies, including borehole logs, laboratory test results, engineering interpretations, and clear foundation recommendations tailored to your project.', ar: 'تُسلّم التقارير كوثائق منسقة احترافياً مع نسخ رقمية، تشمل سجلات الآبار ونتائج الاختبارات المعملية والتفسيرات الهندسية وتوصيات الأساسات الواضحة المخصصة لمشروعك.' },
+      },
+      {
+        q: { en: 'How do I request a project quotation?', ar: 'كيف أطلب عرض سعر لمشروع؟' },
+        a: { en: 'Simply contact us via phone, WhatsApp, or the quote request form on our Contact page. Share your project scope, location, and timeline, and our engineering team will prepare a tailored proposal.', ar: 'ببساطة تواصل معنا عبر الهاتف أو واتساب أو نموذج طلب عرض السعر في صفحة الاتصال. شاركنا نطاق مشروعك وموقعه والجدول الزمني، وسيعد فريقنا الهندسي عرضاً مخصصاً.' },
+      },
+    ],
+  },
 } as const;
 
 export function t(value: Bilingual | undefined, lang: Language): string {

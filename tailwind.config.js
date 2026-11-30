@@ -34,7 +34,7 @@ export default {
         surface: '#F8FAFC',
       },
       fontFamily: {
-        sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Cairo', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         'progress-fill': {

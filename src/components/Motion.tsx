@@ -1,6 +1,8 @@
 import { animate, motion, useInView, useMotionValue } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
+const blurEase = [0.22, 1, 0.36, 1] as const;
+
 interface RevealProps {
   children: ReactNode;
   className?: string;
@@ -13,10 +15,25 @@ export function Reveal({ children, className = '', delay = 0, direction = 'up' }
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, ...offset, filter: 'blur(12px)' }}
+      whileInView={{ opacity: 1, x: 0, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, delay, ease: blurEase }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function BlurReveal({ children, className = '', delay = 0, direction }: { children: ReactNode; className?: string; delay?: number; direction?: 'up' | 'left' | 'right' }) {
+  const offset = direction === 'left' ? { x: -28, y: 0 } : direction === 'right' ? { x: 28, y: 0 } : { x: 0, y: 30 };
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, ...offset, filter: 'blur(12px)' }}
+      whileInView={{ opacity: 1, x: 0, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, delay, ease: blurEase }}
     >
       {children}
     </motion.div>
@@ -32,7 +49,7 @@ export function Stagger({ children, className = '' }: { children: ReactNode; cla
       viewport={{ once: true, amount: 0.1 }}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.08 } },
+        visible: { transition: { staggerChildren: 0.12 } },
       }}
     >
       {children}
@@ -44,8 +61,8 @@ export function StaggerItem({ children, className = '' }: { children: ReactNode;
   return (
     <motion.div
       className={className}
-      variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      variants={{ hidden: { opacity: 0, y: 20, filter: 'blur(10px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)' } }}
+      transition={{ duration: 0.7, ease: blurEase }}
     >
       {children}
     </motion.div>

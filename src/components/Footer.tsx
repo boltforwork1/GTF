@@ -24,6 +24,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             <li><Link to="/" className="text-charcoal-300 transition-colors hover:text-brand-400">{t(tr.nav.home, language)}</Link></li>
             <li><Link to="/about" className="text-charcoal-300 transition-colors hover:text-brand-400">{t(tr.nav.about, language)}</Link></li>
+            <li><Link to="/services" className="text-charcoal-300 transition-colors hover:text-brand-400">{t(tr.nav.services, language)}</Link></li>
             <li><Link to="/contact" className="text-charcoal-300 transition-colors hover:text-brand-400">{t(tr.nav.contact, language)}</Link></li>
           </ul>
         </div>

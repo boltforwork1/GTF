@@ -7,6 +7,7 @@ import { t, translations, type Bilingual } from '@/i18n/translations';
 
 interface Slide {
   path: string;
+  eyebrow: Bilingual;
   title: Bilingual;
   subtitle: Bilingual;
   image: string;
@@ -17,6 +18,7 @@ const AUTOPLAY_MS = 6000;
 const slides: Slide[] = [
   {
     path: '/services/geotechnical-investigation',
+    eyebrow: { en: 'Geotechnical Excellence', ar: 'التميز الجيوتقني' },
     title: { en: 'Geotechnical Investigation', ar: 'الاستكشافات الجيوتقنية' },
     subtitle: {
       en: 'Surface & subsurface explorations, borehole drilling, and foundation design reports across KSA.',
@@ -27,6 +29,7 @@ const slides: Slide[] = [
   },
   {
     path: '/services/material-testing',
+    eyebrow: { en: 'Certified Laboratory', ar: 'معمل معتمد' },
     title: { en: 'Construction Material Testing', ar: 'اختبارات مواد البناء' },
     subtitle: {
       en: 'Certified laboratory & on-site testing for Concrete, Soil, Asphalt, Steel, Aggregates, and Water.',
@@ -37,6 +40,7 @@ const slides: Slide[] = [
   },
   {
     path: '/services/topographical-survey',
+    eyebrow: { en: 'Precision Surveying', ar: 'مسح دقيق' },
     title: {
       en: 'Topographical & Bathymetric Survey',
       ar: 'المسح الطبوغرافي والبحري',
@@ -50,6 +54,7 @@ const slides: Slide[] = [
   },
   {
     path: '/services/geological-studies',
+    eyebrow: { en: 'Geological Risk Assessment', ar: 'تقييم المخاطر الجيولوجية' },
     title: { en: 'Geological Studies', ar: 'الدراسات الجيولوجية' },
     subtitle: {
       en: 'Seismicity, fault investigations, rock rippability, and mineral resource exploration.',
@@ -60,6 +65,7 @@ const slides: Slide[] = [
   },
   {
     path: '/services/building-inspection',
+    eyebrow: { en: 'Structural Integrity', ar: 'السلامة الإنشائية' },
     title: { en: 'Building Inspection Testing', ar: 'فحص واختبار المباني' },
     subtitle: {
       en: 'Structural core testing, rebar locating, and concrete crack monitoring.',
@@ -74,21 +80,24 @@ const easeOut = [0.22, 1, 0.36, 1] as const;
 
 const containerVariants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
   exit: { transition: { staggerChildren: 0.04, staggerDirection: -1 } },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeOut } },
-  exit: { opacity: 0, y: -16, transition: { duration: 0.35, ease: easeOut } },
+  hidden: { opacity: 0, y: 30, filter: 'blur(12px)' },
+  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: easeOut } },
+  exit: { opacity: 0, y: -16, filter: 'blur(8px)', transition: { duration: 0.35, ease: easeOut } },
 };
 
 export default function HeroSlider() {
   const { language, dir } = useLanguage();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
   const timerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const startTimeRef = useRef<number>(0);
 
   const goTo = useCallback((index: number) => {
     setActive((index + slides.length) % slides.length);
@@ -104,13 +113,32 @@ export default function HeroSlider() {
 
   useEffect(() => {
     if (paused) return;
-    timerRef.current = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % slides.length);
-    }, AUTOPLAY_MS);
+    startTimeRef.current = Date.now();
+    setProgress(0);
+
+    const tick = () => {
+      const elapsed = Date.now() - startTimeRef.current;
+      const pct = Math.min(elapsed / AUTOPLAY_MS, 1);
+      setProgress(pct);
+      if (pct >= 1) {
+        setActive((p) => (p + 1) % slides.length);
+        return;
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+
     return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [paused, active]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearInterval(timerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const PrevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
   const NextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
@@ -118,7 +146,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className="relative h-[88vh] min-h-[600px] w-full overflow-hidden bg-charcoal-900"
+      className="relative h-screen min-h-[700px] w-full overflow-hidden bg-charcoal-900"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
@@ -135,8 +163,12 @@ export default function HeroSlider() {
             className={`h-full w-full object-cover ${i === active && !paused ? 'hero-ken-burns' : ''} ${i === active && paused ? 'hero-ken-burns hero-ken-burns-paused' : ''}`}
             loading={i === 0 ? 'eager' : 'lazy'}
           />
-          <div className="absolute inset-0 bg-hero-gradient" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-charcoal-900/70 to-transparent" />
+          {dir === 'rtl' ? (
+            <div className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/50 to-black/25" />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/25" />
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 to-transparent" />
         </div>
       ))}
 
@@ -148,30 +180,30 @@ export default function HeroSlider() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="max-w-2xl pt-16"
+            className="max-w-2xl pt-20"
           >
             <motion.p
               variants={itemVariants}
-              className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm"
+              className="text-xs font-bold uppercase tracking-[0.25em] text-[#5CA941] sm:text-sm"
             >
-              {t(translations.hero.badge, language)}
+              {t(activeSlide.eyebrow, language)}
             </motion.p>
             <motion.h1
               variants={itemVariants}
-              className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="mt-5 text-5xl font-extrabold leading-[1.1] tracking-tight text-white md:text-7xl"
             >
               {t(activeSlide.title, language)}
             </motion.h1>
             <motion.p
               variants={itemVariants}
-              className="mt-5 max-w-xl text-base leading-relaxed text-charcoal-100 sm:text-lg"
+              className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 md:text-xl"
             >
               {t(activeSlide.subtitle, language)}
             </motion.p>
-            <motion.div variants={itemVariants} className="mt-8">
+            <motion.div variants={itemVariants} className="mt-10">
               <Link
                 to={activeSlide.path}
-                className="btn-primary group !px-7 !py-3.5 text-base"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#5CA941] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#5CA941]/30 transition-all duration-300 hover:bg-[#4A8C33] hover:shadow-xl hover:shadow-[#5CA941]/40"
               >
                 {t(translations.hero.cta, language)}
                 <MoveRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
@@ -185,39 +217,37 @@ export default function HeroSlider() {
         type="button"
         onClick={prev}
         aria-label="Previous slide"
-        className="absolute top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-md transition-all duration-300 hover:bg-brand-500 hover:border-brand-500 ltr:left-4 rtl:right-4 sm:ltr:left-8 sm:rtl:right-8"
+        className="absolute top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/25 ltr:left-4 rtl:right-4 sm:ltr:left-8 sm:rtl:right-8"
       >
-        <PrevIcon className="h-6 w-6" />
+        <PrevIcon className="h-5 w-5" />
       </button>
       <button
         type="button"
         onClick={next}
         aria-label="Next slide"
-        className="absolute top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-white/10 p-3 text-white backdrop-blur-md transition-all duration-300 hover:bg-brand-500 hover:border-brand-500 ltr:right-4 rtl:left-4 sm:ltr:right-8 sm:rtl:left-8"
+        className="absolute top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-white/25 ltr:right-4 rtl:left-4 sm:ltr:right-8 sm:rtl:left-8"
       >
-        <NextIcon className="h-6 w-6" />
+        <NextIcon className="h-5 w-5" />
       </button>
 
-      <div className="absolute bottom-8 z-30 flex w-full items-center justify-center gap-3">
-        {slides.map((slide, i) => (
-          <button
-            key={slide.path}
-            type="button"
-            onClick={() => goTo(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className="group relative h-1.5 w-10 overflow-hidden rounded-full bg-white/30 transition-colors hover:bg-white/50"
-          >
-            <span
-              key={`${i}-${active}-${paused}`}
-              className={`absolute inset-y-0 bg-brand-400 ${i === active ? 'animate-progress-fill' : 'w-0'}`}
-              style={
-                i === active
-                  ? { animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }
-                  : undefined
-              }
+      <div className="absolute bottom-0 z-30 w-full">
+        <div className="h-1 w-full bg-white/20">
+          <div
+            className="h-full bg-[#5CA941] transition-none"
+            style={{ width: `${progress * 100}%` }}
+          />
+        </div>
+        <div className="flex items-center justify-center gap-2.5 pb-6 pt-4">
+          {slides.map((slide, i) => (
+            <button
+              key={slide.path}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-8 bg-[#5CA941]' : 'w-2 bg-white/40 hover:bg-white/70'}`}
             />
-          </button>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
