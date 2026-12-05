@@ -75,7 +75,7 @@ const slides: Slide[] = [
       ar: 'اختبار نوات الخرسانة، وتحديد مواقع حديد التسليح، ومراقبة التشققات الخرسانية.',
     },
     image:
-      'https://images.pexels.com/photos/2093640/pexels-photo-2093640.jpeg?auto=compress&cs=tinysrgb&w=2400',
+      '/image copy 3.png',
   },
   {
     path: '/services/drilling-services',
