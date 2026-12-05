@@ -1,7 +1,7 @@
-import { Building2, Clock, Globe2, Lightbulb, Microscope, ShieldCheck, Target, Users, Wrench } from 'lucide-react';
+import { Building2, Clock, Globe2, Lightbulb, Microscope, ShieldCheck, Target } from 'lucide-react';
 import { motion } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';
-import { BlurReveal, Reveal, Stagger, StaggerItem } from '@/components/Motion';
+import { BlurReveal, Stagger, StaggerItem } from '@/components/Motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { t, translations } from '@/i18n/translations';
 

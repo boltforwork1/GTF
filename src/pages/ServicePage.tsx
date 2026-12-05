@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { MessageCircle, MoveRight, Phone } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import ServiceDetails from '@/components/ServiceDetails';
