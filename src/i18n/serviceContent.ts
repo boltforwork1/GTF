@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   TestTube2,
   Wrench,
+  Drill,
 } from 'lucide-react';
 import type { Bilingual } from '@/i18n/translations';
 
@@ -47,7 +48,7 @@ export interface ServiceContent {
 
 export const serviceContent: Record<string, ServiceContent> = {
   'material-testing': {
-    heroImage: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2400&q=85',
+    heroImage: 'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=2400',
     overview: {
       en: 'GTF provides construction material testing in strict accordance with international standards including BS, ASTM, BS EN, AASHTO, CIRIA, DIN, and ISO, as well as customer-specified test methods and procedures. Our certified laboratory and field teams deliver clear, defensible results for design, quality control, and project acceptance.',
       ar: 'تقدم GTF اختبارات مواد البناء وفقاً الصارم للمعايير العالمية بما في ذلك BS وASTM وBS EN وAASHTO وCIRIA وDIN وISO، بالإضافة إلى طرق وإجراءات الاختبار التي يحددها العميل. يقدم فريقنا المعتمد في المعامل والمواقع نتائج واضحة وموثوقة للتصميم وضبط الجودة واعتماد المشاريع.',
@@ -63,7 +64,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: { en: 'Cement', ar: 'الأسمنت' }, body: { en: 'Setting time, fineness, soundness, strength, and chemical compliance testing.', ar: 'زمن الشك والنعومة والثبات والمقاومة واختبارات المطابقة الكيميائية.' }, icon: FlaskConical },
     ],
     inPageImages: [
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85',
+      'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=1600',
       'https://images.unsplash.com/photo-1572043783634-4e6f0967400f?auto=format&fit=crop&w=1600&q=85',
     ],
     methodology: [
@@ -196,7 +197,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     ],
   },
   'building-inspection': {
-    heroImage: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=2400&q=85',
+    heroImage: 'https://images.pexels.com/photos/2093640/pexels-photo-2093640.jpeg?auto=compress&cs=tinysrgb&w=2400',
     overview: {
       en: 'GTF provides professional, cost-effective, and expedient on-site and laboratory inspection testing and technical services for the building construction industry. Our experienced specialists work across piles, concrete, and steel to help owners, consultants, and contractors understand existing conditions and make confident decisions.',
       ar: 'تقدم GTF خدمات فنية واختبارات فحص احترافية وفعالة من حيث التكلفة وسريعة في الموقع والمعمل لقطاع تشييد المباني. يعمل متخصصونا ذوو الخبرة في الركائز والخرسانة والحديد لمساعدة المالكين والاستشاريين والمقاولين على فهم الظروف القائمة واتخاذ قرارات واثقة.',
@@ -225,6 +226,34 @@ export const serviceContent: Record<string, ServiceContent> = {
       { en: 'Core Test & NDT Result Records', ar: 'سجلات نتائج اختبار النواة والاختبارات غير المتلفة' },
       { en: 'Crack Monitoring Documentation', ar: 'توثيق مراقبة التشققات' },
       { en: 'Remedial Action Recommendations', ar: 'توصيات الإجراءات العلاجية' },
+    ],
+  },
+  'drilling-services': {
+    heroImage: '/drilling-services.jpg',
+    overview: {
+      en: 'GTF provides specialized geological exploration drilling services tailored to the Saudi Arabian mining and infrastructure markets. We offer comprehensive hydraulic drilling services, technical consulting, site logistics, and advanced drilling techniques. Having entered the Saudi Arabia mining market, GTF is strategically expanding its drilling programs to become one of the leading drilling service providers in the region.',
+      ar: 'تقدم GTF خدمات حفر متخصصة للاستكشاف الجيولوجي موجهة لسوق التعدين والبنية التحتية في المملكة العربية السعودية. نوفر خدمات الحفر الهيدروليكي المتكاملة، والاستشارات الفنية، والخدمات اللوجستية الميدانية، وأحدث تقنيات الحفر. ومع انطلاقنا في سوق التعدين السعودي، نعمل على توسيع برامج الحفر لدينا لنصبح من الرواد في هذا المجال على مستوى المنطقة.',
+    },
+    sectionTitle: { en: 'Core Drilling Methods', ar: 'طرق الحفر الأساسية' },
+    materials: [
+      { title: { en: 'Diamond Drilling', ar: 'الحفر الماسي' }, body: { en: 'High-precision core recovery for mineral exploration and geological analysis.', ar: 'استرجاع عالي الدقة للعينات اللبية لاستكشاف المعادن والتحليل الجيولوجي.' }, icon: Drill },
+      { title: { en: 'Reverse Circulation (RC) Drilling', ar: 'الحفر بالدوران العكسي' }, body: { en: 'Fast, cost-effective chip sampling for mining exploration programs.', ar: 'أخذ عينات الفتات بسرعة وفعالية من حيث التكلفة لبرامج استكشاف التعدين.' }, icon: CircleDot },
+      { title: { en: 'Geotechnical Drilling', ar: 'الحفر الجيوتقني' }, body: { en: 'Subsurface soil and rock sampling for foundation and engineering design.', ar: 'أخذ عينات التربة والصخور تحت السطح لتصميم الأساسات والتصميم الهندسي.' }, icon: Mountain },
+      { title: { en: 'Hydraulic Drilling Services', ar: 'خدمات الحفر الهيدروليكي' }, body: { en: 'High-efficiency hydraulic rig operations for challenging terrains.', ar: 'عمليات حفر عالية الكفاءة باستخدام الحفارات الهيدروليكية في التضاريس الصعبة.' }, icon: Gauge },
+      { title: { en: 'Drilling Consulting & Logistics', ar: 'استشارات ولوجستيات الحفر' }, body: { en: 'End-to-end technical supervision, rig mobilization, and site logistics.', ar: 'الإشراف الفني المتكامل وتعبئة الحفارات والخدمات اللوجستية للموقع.' }, icon: Compass },
+    ],
+    methodology: [
+      { title: { en: 'Exploration Planning & Site Review', ar: 'تخطيط الاستكشاف ومراجعة الموقع' }, body: { en: 'We define the exploration objectives, ground conditions, access requirements, and safest drilling approach for each site.', ar: 'نحدد أهداف الاستكشاف وظروف الأرض ومتطلبات الوصول وأفضل أسلوب حفر آمن لكل موقع.' } },
+      { title: { en: 'Rig Mobilization & Setup', ar: 'تعبئة الحفارة وتجهيزها' }, body: { en: 'Rigs, crews, tooling, and support equipment are mobilized and set up with clear HSE controls.', ar: 'تُعبأ الحفارات والفرق وأدوات الحفر ومعدات الدعم وتُجهز مع ضوابط واضحة للصحة والسلامة والبيئة.' } },
+      { title: { en: 'Drilling, Sampling & Logging', ar: 'الحفر وأخذ العينات والتسجيل' }, body: { en: 'Specialized drilling methods recover representative cores, chips, soil, and rock samples with disciplined logging.', ar: 'تسترجع تقنيات الحفر المتخصصة عينات ممثلة من اللباب والفتات والتربة والصخور مع تسجيل منضبط.' } },
+      { title: { en: 'Technical Review & Reporting', ar: 'المراجعة الفنية وإعداد التقارير' }, body: { en: 'Field records and sample data are reviewed into clear technical outputs for exploration, design, and next-stage decisions.', ar: 'تُراجع السجلات الميدانية وبيانات العينات لإعداد مخرجات فنية واضحة للاستكشاف والتصميم وقرارات المرحلة التالية.' } },
+    ],
+    deliverablesTitle: { en: 'Key Deliverables', ar: 'المخرجات الرئيسية' },
+    deliverables: [
+      { en: 'Drilling Plans & Mobilization Records', ar: 'خطط الحفر وسجلات التعبئة' },
+      { en: 'Borehole, Core & Chip Logs', ar: 'سجلات الآبار واللباب والفتات' },
+      { en: 'Sample Registers & Chain-of-Custody Records', ar: 'سجلات العينات وسلسلة الحيازة' },
+      { en: 'Technical Drilling Reports & Recommendations', ar: 'تقارير الحفر الفنية والتوصيات' },
     ],
   },
 };

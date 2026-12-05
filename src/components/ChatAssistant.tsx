@@ -19,8 +19,8 @@ const QUICK_QUESTIONS: QuickQuestion[] = [
     id: 'services',
     question: { en: 'What services does GTF offer?', ar: 'ما هي الخدمات التي تقدمها GTF؟' },
     answer: {
-      en: 'GTF operates five divisions: Material Testing, Geotechnical Investigation, Topographical & Bathymetric Survey, Geological Studies, and Building Inspection.',
-      ar: 'تعمل GTF عبر خمس أقسام: اختبارات المواد، الاستكشاف الجيوتقني، المسح الطبوغرافي والبحري، الدراسات الجيولوجية، وفحص المباني.',
+      en: 'GTF operates six divisions: Material Testing, Geotechnical Investigation, Topographical & Bathymetric Survey, Geological Studies, Building Inspection, and Drilling Services.',
+      ar: 'تعمل GTF عبر ستة أقسام: اختبارات المواد، الاستكشاف الجيوتقني، المسح الطبوغرافي والبحري، الدراسات الجيولوجية، فحص المباني، وخدمات الحفر.'
     },
     link: { label: { en: 'Explore All Services', ar: 'استكشف جميع الخدمات' }, to: '/services' },
   },
@@ -77,6 +77,15 @@ const QUICK_QUESTIONS: QuickQuestion[] = [
       ar: 'اختبارات النواة الإنشائية للخرسانة، اختبار مطرقة الارتداد لصلابة السطح، تحديد حديد التسليح، كشف الفراغات والتشققات، ومراقبة التشققات.',
     },
     link: { label: { en: 'Building Inspection Testing', ar: 'فحص المباني' }, to: '/services/building-inspection' },
+  },
+  {
+    id: 'drilling',
+    question: { en: 'What drilling services does GTF provide?', ar: 'ما خدمات الحفر التي تقدمها GTF؟' },
+    answer: {
+      en: 'GTF provides diamond, reverse circulation, hydraulic, and geotechnical drilling, supported by technical consulting, rig mobilization, and site logistics for mining and infrastructure projects.',
+      ar: 'تقدم GTF الحفر الماسي والدوران العكسي والحفر الهيدروليكي والجيوتقني، مدعومة بالاستشارات الفنية وتعبئة الحفارات ولوجستيات المواقع لمشاريع التعدين والبنية التحتية.',
+    },
+    link: { label: { en: 'Explore Drilling Services', ar: 'استكشف خدمات الحفر' }, to: '/services/drilling-services' },
   },
   {
     id: 'location',

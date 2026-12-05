@@ -5,6 +5,7 @@ import {
   Compass,
   Mountain,
   Building2,
+  Drill,
 } from 'lucide-react';
 
 export type Language = 'en' | 'ar';
@@ -88,6 +89,19 @@ export const services: Service[] = [
       ar: 'اختبار نوات الخرسانة، وتحديد مواقع حديد التسليح، ومراقبة التشققات الخرسانية.',
     },
   },
+  {
+    id: 'drilling-services',
+    path: '/services/drilling-services',
+    icon: Drill,
+    title: {
+      en: 'Drilling Services',
+      ar: 'خدمات الحفر',
+    },
+    short: {
+      en: 'Hydraulic, diamond, reverse circulation, and geotechnical drilling solutions for Saudi Arabia’s mining sector.',
+      ar: 'حلول الحفر الهيدروليكي والماسي والدوران العكسي والجيوتقني لقطاع التعدين في المملكة العربية السعودية.',
+    },
+  },
 ];
 
 export const translations = {
@@ -128,6 +142,7 @@ export const translations = {
       { id: 'topographical-survey', title: { en: 'Topographical Survey', ar: 'المسح الطبوغرافي' }, points: [{ en: 'Land and as-built surveys', ar: 'المسح البري ومسح الأعمال المنفذة' }, { en: '3D laser scanning', ar: 'المسح بالليزر ثلاثي الأبعاد' }, { en: 'Bathymetric seabed mapping', ar: 'رسم خرائط قاع البحر' }] },
       { id: 'geological-studies', title: { en: 'Geological Studies', ar: 'الدراسات الجيولوجية' }, points: [{ en: 'Seismicity and fault studies', ar: 'دراسات النشاط الزلزالي والصدوع' }, { en: 'Landslide investigations', ar: 'دراسات الانهيارات الأرضية' }, { en: 'Rock rippability', ar: 'قابلية تفتيت الصخور' }] },
       { id: 'building-inspection', title: { en: 'Building Inspection', ar: 'فحص المباني' }, points: [{ en: 'Structural core testing', ar: 'اختبار النواة الإنشائية' }, { en: 'Rebar locating and cover', ar: 'تحديد حديد التسليح وغطائه' }, { en: 'Crack and void monitoring', ar: 'مراقبة التشققات والفراغات' }] },
+      { id: 'drilling-services', title: { en: 'Drilling Services', ar: 'خدمات الحفر' }, points: [{ en: 'Diamond and RC drilling', ar: 'الحفر الماسي والدوران العكسي' }, { en: 'Hydraulic rig operations', ar: 'عمليات الحفر بالمعدات الهيدروليكية' }, { en: 'Mining exploration logistics', ar: 'لوجستيات استكشاف التعدين' }] },
     ],
     sectorsEyebrow: { en: 'Sectors we serve', ar: 'القطاعات التي نخدمها' },
     sectorsTitle: { en: 'Ground intelligence for Saudi Arabia’s defining projects', ar: 'ذكاء هندسي لمشاريع المملكة العربية السعودية' },
@@ -152,7 +167,7 @@ export const translations = {
         id: 'material-testing',
         summary: { en: 'Certified testing for the materials that build tomorrow.', ar: 'اختبارات معتمدة للمواد التي تبني الغد.' },
         tags: ['Soil', 'Concrete', 'Asphalt', 'Steel'],
-        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=1600',
       },
       {
         id: 'geotechnical-investigation',
@@ -177,6 +192,12 @@ export const translations = {
         summary: { en: 'Evidence-based insight into existing structures.', ar: 'رؤية مبنية على الأدلة للمنشآت القائمة.' },
         tags: ['Core Testing', 'Rebar', 'Cracks'],
         image: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        id: 'drilling-services',
+        summary: { en: 'Field-ready drilling programs for mining and infrastructure.', ar: 'برامج حفر ميدانية لقطاعي التعدين والبنية التحتية.' },
+        tags: ['Diamond', 'RC Drilling', 'Hydraulic'],
+        image: '/drilling-services.jpg',
       },
     ],
     advantagesEyebrow: { en: 'Why GTF', ar: 'لماذا GTF' },
@@ -258,20 +279,20 @@ export const translations = {
   },
   servicesPage: {
     eyebrow: { en: 'Our Services', ar: 'خدماتنا' },
-    title: { en: 'Engineering expertise across five core divisions', ar: 'خبرة هندسية عبر خمسة قطاعات رئيسية' },
+    title: { en: 'Engineering expertise across six core divisions', ar: 'خبرة هندسية عبر ستة قطاعات رئيسية' },
     subtitle: {
       en: 'From the ground beneath your project to the structures above it, GTF delivers certified testing, investigation, and surveying backed by international standards.',
       ar: 'من الأرض التي يرتكز عليها مشروعك إلى المنشآت فوقها، تقدم GTF اختبارات واستكشافات ومسوحات معتمدة مدعومة بالمعايير العالمية.',
     },
     overviewEyebrow: { en: 'Divisions', ar: 'القطاعات' },
-    overviewTitle: { en: 'Explore our five engineering divisions', ar: 'اكتشف قطاعاتنا الهندسية الخمسة' },
+    overviewTitle: { en: 'Explore our six engineering divisions', ar: 'اكتشف قطاعاتنا الهندسية الستة' },
     explore: { en: 'Explore Full Service', ar: 'اكتشف الخدمة كاملة' },
     capabilities: { en: 'Key capabilities', ar: 'القدرات الرئيسية' },
     standards: { en: 'Compliance standards', ar: 'معايير الالتزام' },
     divisionContent: [
       {
         id: 'material-testing',
-        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85',
+        image: 'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=1600',
         capabilities: [
           { en: 'Concrete, soil, asphalt, steel, aggregates, water & cement', ar: 'الخرسانة والتربة والإسفلت والحديد والركام والمياه والأسمنت' },
           { en: 'Certified on-site laboratory setup', ar: 'إنشاء معامل ميدانية معتمدة' },
@@ -317,6 +338,16 @@ export const translations = {
           { en: 'Rebar locating & concrete cover measurement', ar: 'تحديد حديد التسليح وقياس غطاء الخرسانة' },
           { en: 'Ultrasonic & Schmidt hammer testing', ar: 'اختبارات الموجات فوق الصوتية ومطرقة شميدت' },
           { en: 'Crack & void monitoring systems', ar: 'أنظمة مراقبة التشققات والفراغات' },
+        ],
+      },
+      {
+        id: 'drilling-services',
+        image: '/drilling-services.jpg',
+        capabilities: [
+          { en: 'Diamond core drilling for mineral exploration', ar: 'الحفر الماسي الاستكشافي للمعادن' },
+          { en: 'Fast reverse circulation chip sampling', ar: 'أخذ عينات الفتات بالدوران العكسي بسرعة' },
+          { en: 'Geotechnical soil and rock investigation', ar: 'استكشاف التربة والصخور الجيوتقني' },
+          { en: 'Rig mobilization and field logistics', ar: 'تعبئة الحفارات واللوجستيات الميدانية' },
         ],
       },
     ],

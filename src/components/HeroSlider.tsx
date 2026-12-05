@@ -39,7 +39,7 @@ const slides: Slide[] = [
       ar: 'اختبارات معتمدة في المعمل وفي الموقع للخرسانة والتربة والإسفلت والحديد والركام والمياه.',
     },
     image:
-      'https://images.pexels.com/photos/16442863/pexels-photo-16442863/free-photo-of-achilles-series-by-testing.jpeg?auto=compress&cs=tinysrgb&w=2400',
+      'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=2400',
   },
   {
     path: '/services/topographical-survey',
@@ -75,7 +75,17 @@ const slides: Slide[] = [
       ar: 'اختبار نوات الخرسانة، وتحديد مواقع حديد التسليح، ومراقبة التشققات الخرسانية.',
     },
     image:
-      'https://images.pexels.com/photos/38763816/pexels-photo-38763816.jpeg?auto=compress&cs=tinysrgb&w=2400',
+      'https://images.pexels.com/photos/2093640/pexels-photo-2093640.jpeg?auto=compress&cs=tinysrgb&w=2400',
+  },
+  {
+    path: '/services/drilling-services',
+    eyebrow: { en: 'MINING & GEOLOGICAL EXPLORATION', ar: 'التعدين والاستكشاف الجيولوجي' },
+    title: { en: 'Drilling Services', ar: 'خدمات الحفر' },
+    subtitle: {
+      en: "Hydraulic, Diamond, Reverse Circulation, and Geotechnical drilling solutions for Saudi Arabia's growing mining sector.",
+      ar: 'حلول الحفر الهيدروليكي والماسي والدوران العكسي والجيوتقني لقطاع التعدين في المملكة العربية السعودية.',
+    },
+    image: '/drilling-services.jpg',
   },
 ];
 

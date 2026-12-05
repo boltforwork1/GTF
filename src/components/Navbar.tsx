@@ -139,7 +139,7 @@ export default function Navbar() {
                 to="/services"
                 className="flex items-center gap-3 border-b border-charcoal-100 bg-brand-50 px-5 py-3.5 transition-colors hover:bg-brand-100"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-xs font-bold text-white">5</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-xs font-bold text-white">6</span>
                 <div>
                   <span className="block text-sm font-bold text-charcoal-900">
                     {language === 'ar' ? 'جميع الخدمات' : 'All Services'}
