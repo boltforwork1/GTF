@@ -48,7 +48,7 @@ export interface ServiceContent {
 
 export const serviceContent: Record<string, ServiceContent> = {
   'material-testing': {
-    heroImage: 'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=2400',
+    heroImage: '/image copy 2.png',
     overview: {
       en: 'GTF provides construction material testing in strict accordance with international standards including BS, ASTM, BS EN, AASHTO, CIRIA, DIN, and ISO, as well as customer-specified test methods and procedures. Our certified laboratory and field teams deliver clear, defensible results for design, quality control, and project acceptance.',
       ar: 'تقدم GTF اختبارات مواد البناء وفقاً الصارم للمعايير العالمية بما في ذلك BS وASTM وBS EN وAASHTO وCIRIA وDIN وISO، بالإضافة إلى طرق وإجراءات الاختبار التي يحددها العميل. يقدم فريقنا المعتمد في المعامل والمواقع نتائج واضحة وموثوقة للتصميم وضبط الجودة واعتماد المشاريع.',
@@ -64,7 +64,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: { en: 'Cement', ar: 'الأسمنت' }, body: { en: 'Setting time, fineness, soundness, strength, and chemical compliance testing.', ar: 'زمن الشك والنعومة والثبات والمقاومة واختبارات المطابقة الكيميائية.' }, icon: FlaskConical },
     ],
     inPageImages: [
-      'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=1600',
+      '/image copy 2.png',
       'https://images.unsplash.com/photo-1572043783634-4e6f0967400f?auto=format&fit=crop&w=1600&q=85',
     ],
     methodology: [

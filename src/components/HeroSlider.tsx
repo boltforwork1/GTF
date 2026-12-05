@@ -39,7 +39,7 @@ const slides: Slide[] = [
       ar: 'اختبارات معتمدة في المعمل وفي الموقع للخرسانة والتربة والإسفلت والحديد والركام والمياه.',
     },
     image:
-      'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=2400',
+      '/image copy 2.png',
   },
   {
     path: '/services/topographical-survey',

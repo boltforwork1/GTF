@@ -167,7 +167,7 @@ export const translations = {
         id: 'material-testing',
         summary: { en: 'Certified testing for the materials that build tomorrow.', ar: 'اختبارات معتمدة للمواد التي تبني الغد.' },
         tags: ['Soil', 'Concrete', 'Asphalt', 'Steel'],
-        image: 'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        image: '/image copy 2.png',
       },
       {
         id: 'geotechnical-investigation',
@@ -292,7 +292,7 @@ export const translations = {
     divisionContent: [
       {
         id: 'material-testing',
-        image: 'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        image: '/image copy 2.png',
         capabilities: [
           { en: 'Concrete, soil, asphalt, steel, aggregates, water & cement', ar: 'الخرسانة والتربة والإسفلت والحديد والركام والمياه والأسمنت' },
           { en: 'Certified on-site laboratory setup', ar: 'إنشاء معامل ميدانية معتمدة' },
