@@ -27,8 +27,7 @@ const slides: Slide[] = [
       en: 'Surface & subsurface explorations, borehole drilling, and foundation design reports across KSA.',
       ar: 'استكشافات سطحية وباطنية، وحفر الآبار، وتقارير تصميم الأساسات في جميع أنحاء المملكة العربية السعودية.',
     },
-    image:
-      'https://images.pexels.com/photos/7910062/pexels-photo-7910062.jpeg?auto=compress&cs=tinysrgb&w=2400',
+    image: '/geoslide.jpeg',
   },
   {
     path: '/services/material-testing',
